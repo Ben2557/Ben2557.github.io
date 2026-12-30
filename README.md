@@ -7,6 +7,7 @@ Site statique en HTML, CSS et JavaScript, sans dépendance ni étape de compilat
 - une page HTML par onglet, `index.html` étant l'accueil ; l'onglet Projets regroupe `projets.html` (professionnels et études) et `projets-personnels.html`
 - `projet-*.html` : une page détaillée par projet, avec un schéma à explorer
 - `style.css` : mise en forme, avec les couleurs des modes clair et sombre en tête de fichier
+- les PDF et les sites externes s'ouvrent dans un nouvel onglet : ajouter `target="_blank" rel="noopener"` et `<span class="sr"> (nouvel onglet)</span>` à chaque nouveau lien
 - `site.js` : bouton clair/sombre, menu mobile et schémas à explorer
 - `mentions-legales.html`, `404.html` (page d'erreur, adresses absolues), `sitemap.xml` et `robots.txt` (à compléter à chaque nouvelle page)
 - `assets/` : images, icône, vidéo et documents PDF (`assets/docs/`, informations sensibles masquées ; `couvertures/` contient la première page de chaque PDF, en image)

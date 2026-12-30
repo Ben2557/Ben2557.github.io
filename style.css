@@ -518,3 +518,9 @@ section.section#oraux { scroll-margin-top: 4.25rem; }
 @media (min-width: 66.01rem) and (max-width: 74rem) { .map a { padding: 0.6rem 0.8rem; font-size: 1rem; } .map .n2 { gap: 0.4rem; padding: 0.5rem; } }
 @media (max-width: 23rem) { .map a { padding-inline: 0.55rem; font-size: 0.9375rem; } .map .n2 a { padding-block: 0.35rem; } }
 
+
+/* Liens ouverts dans un nouvel onglet : icône pour les sites externes, texte pour les lecteurs d'écran */
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+a[target="_blank"]:not([href$=".pdf"]) { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.500 2H2v8h8V7.500M7 2h3v3M10 2L5.500 6.500'/%3E%3C/svg%3E"); }
+a[target="_blank"]:not([href$=".pdf"], .ways a)::after, .ways a[target="_blank"] h2::after { content: ""; display: inline-block; width: 0.7em; height: 0.7em; margin-left: 0.3em; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+.docs a, .ways a, .button { position: relative; }
