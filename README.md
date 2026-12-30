@@ -8,7 +8,7 @@ Site statique en HTML, CSS et JavaScript, sans dépendance ni étape de compilat
 - `projet-*.html` : une page détaillée par projet, avec un schéma à explorer
 - `style.css` : mise en forme, avec les couleurs des modes clair et sombre en tête de fichier
 - les PDF et les sites externes s'ouvrent dans un nouvel onglet : ajouter `target="_blank" rel="noopener"` et `<span class="sr"> (nouvel onglet)</span>` à chaque nouveau lien
-- `site.js` : bouton clair/sombre, menu mobile et schémas à explorer
+- `site.js` : bouton clair/sombre, menus, schémas à explorer et animations (jouées trois fois, coupées si le visiteur demande moins d'animations)
 - `mentions-legales.html`, `404.html` (page d'erreur, adresses absolues), `sitemap.xml` et `robots.txt` (à compléter à chaque nouvelle page)
 - `assets/images/` : photos, icône et image d'aperçu
 - `assets/videos/` : vidéo du tube mobile
@@ -22,6 +22,7 @@ Pour le voir en local, ouvrir `index.html` dans un navigateur.
 
 - `assets/images/parrot-disco.jpg` : Maurizio Pesce, CC BY 2.0, via Wikimedia Commons
 - `assets/images/dji-mini-3.jpg` : ZLEA, CC BY-SA 4.0, via Wikimedia Commons
+- `assets/images/silent-hunter-3.jpg` et `silent-hunter-4-gold.jpg` : jaquettes © Ubisoft
 - Contours des cartes : IGN, Admin Express, Licence ouverte
 
 ## Aperçu des liens

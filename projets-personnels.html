@@ -52,7 +52,7 @@
     <header class="page-head">
       <div class="wrap">
         <h1>Projets personnels</h1>
-        <p>Des téléphones que je modifie et des simulateurs navals auxquels j'ajoute des fonctions. Et, loin du clavier, des drones, des sentiers et des films historiques.</p>
+        <p>Des téléphones et un Windows que je modifie, des simulateurs navals auxquels j'ajoute des fonctions. Et, loin du clavier, des drones, des sentiers et des films historiques.</p>
       </div>
     </header>
 
@@ -63,24 +63,78 @@
           <ul class="repos">
             <li>
               <h3><a href="https://github.com/Ben2557/android_kernel_samsung_sm8550_dm2q" target="_blank" rel="noopener">Noyau pour Galaxy S23+<span class="sr"> (nouvel onglet)</span></a></h3>
-              <p>Noyau Linux 5.15 personnalisé et ses scripts de compilation, pour Android 13.</p>
+              <p>Noyau Linux 5.15 personnalisé et ses scripts de compilation, pour Android 13. Il se compile avec Clang&nbsp;14, fourni par une <a href="https://github.com/Ben2557/samsung_sm8550_toolchain" target="_blank" rel="noopener">chaîne d'outils adaptée à sa puce<span class="sr"> (nouvel onglet)</span></a>, copiée du dépôt de GoRhanHee.</p>
             </li>
             <li>
-              <h3><a href="https://github.com/Ben2557/samsung-battery-info-enhanced" target="_blank" rel="noopener">Battery Info Enhanced<span class="sr"> (nouvel onglet)</span></a></h3>
-              <p>Module qui affiche l'état de santé de la batterie dans les réglages du téléphone.</p>
+              <h3><a href="https://github.com/Ben2557/android_OneUI-UN1CA-ROM-Builder" target="_blank" rel="noopener">Ma ROM pour Galaxy S23+<span class="sr"> (nouvel onglet)</span></a></h3>
+              <p>Les scripts qui construisent mon système One UI à partir du firmware de Samsung. Je les ai adaptés à mon téléphone à partir du projet libre UN1CA.</p>
+            </li>
+            <li>
+              <h3><a href="https://github.com/Ben2557/android-root-modules" target="_blank" rel="noopener">Mes modules Android<span class="sr"> (nouvel onglet)</span></a></h3>
+              <p>Le dépôt qui regroupe mes modules&nbsp;: état de santé de la batterie, thèmes et animations de démarrage d'anciens Samsung.</p>
             </li>
           </ul>
           <p>J'échange avec la communauté sur <a href="https://xdaforums.com/m/benjamin2557.8614581/" target="_blank" rel="noopener">XDA<span class="sr"> (nouvel onglet)</span></a>.</p>
         </div>
-        <svg class="phone art" viewBox="0 0 160 280" aria-hidden="true"><rect class="o" x="10" y="6" width="140" height="268" rx="20"/><circle class="s" cx="80" cy="26" r="5"/><rect class="w" x="28" y="50" width="104" height="46" rx="6"/><text x="80" y="78">Interface</text><rect class="w" x="28" y="108" width="104" height="46" rx="6"/><text x="80" y="136">Android</text><rect class="s" x="28" y="166" width="104" height="46" rx="6"/><text x="80" y="194" style="fill:#faedcb">Noyau</text><rect class="w" x="28" y="224" width="104" height="30" rx="6"/><text x="80" y="244">Matériel</text></svg>
+        <svg class="phone art" viewBox="0 0 160 280" aria-hidden="true"><rect class="o" x="10" y="6" width="140" height="268" rx="20"/><circle class="s" cx="80" cy="26" r="5"/><rect class="w y1" x="28" y="50" width="104" height="46" rx="6"/><text x="80" y="78">Interface</text><rect class="w y2" x="28" y="108" width="104" height="46" rx="6"/><text x="80" y="136">Android</text><rect class="s y3" x="28" y="166" width="104" height="46" rx="6"/><text x="80" y="194" style="fill:#faedcb">Noyau</text><rect class="w y4" x="28" y="224" width="104" height="30" rx="6"/><text x="80" y="244">Matériel</text><circle class="request" cx="28" cy="73" r="6"/></svg>
+      </div>
+
+      <div class="wrap kernel">
+        <h3>À quoi sert un noyau&nbsp;?</h3>
+        <p class="lead">Une application ne touche jamais directement le matériel. Suivez ce qui se passe quand on allume la lampe torche.</p>
+        <div class="explore">
+          <div class="explore-map">
+            <div class="stages"><a href="#toucher">1. Toucher</a><a href="#demander">2. Demander</a><a href="#piloter">3. Piloter</a><a href="#eclairer">4. Éclairer</a></div>
+            <svg class="layers" viewBox="0 0 480 410" role="img" aria-label="Quatre couches empilées : application, Android, noyau et matériel. La demande descend de l'une à l'autre.">
+              <g class="way"><path d="M400 80V110M400 180V210M400 280V310"/></g>
+              <g class="layer k1"><rect x="20" y="10" width="440" height="70" rx="8"/><text x="44" y="42">Application</text><text class="sub" x="44" y="65">ce que l'on touche</text></g>
+              <g class="layer k2"><rect x="20" y="110" width="440" height="70" rx="8"/><text x="44" y="142">Android</text><text class="sub" x="44" y="165">les règles et les autorisations</text></g>
+              <g class="layer k3"><rect x="20" y="210" width="440" height="70" rx="8"/><text x="44" y="242">Noyau</text><text class="sub" x="44" y="265">le seul à parler au matériel</text></g>
+              <g class="layer k4"><rect x="20" y="310" width="440" height="70" rx="8"/><text x="44" y="342">Matériel</text><text class="sub" x="44" y="365">processeur, écran, lampe…</text></g>
+              <path class="rays" d="M400 323v-7M418 327l6-6M382 327l-6-6M425 345h9M375 345h-9M418 363l6 6M382 363l-6 6M400 367v7"/>
+              <circle class="token" cx="400" cy="45" r="13"/>
+            </svg>
+          </div>
+          <div class="explore-info" aria-live="polite">
+            <section id="toucher"><h3>1. Toucher</h3><p>Vous appuyez sur le bouton. L'application comprend la demande, mais elle n'a aucun accès direct à la lampe.</p></section>
+            <section id="demander"><h3>2. Demander</h3><p>Elle s'adresse à Android, qui vérifie qu'elle en a le droit et que la lampe est libre.</p></section>
+            <section id="piloter"><h3>3. Piloter</h3><p>Android passe par le noyau. C'est lui qui contient les pilotes, partage le processeur et la mémoire, et gère l'énergie. Je travaille à cet étage.</p></section>
+            <section id="eclairer"><h3>4. Éclairer</h3><p>Le pilote envoie le bon signal au composant, et la lampe s'allume. Le tout prend un instant.</p></section>
+          </div>
+        </div>
+        <p class="note">Schéma simplifié.</p>
+      </div>
+    </section>
+
+    <section class="soft" id="vista">
+      <div class="wrap section split">
+        <div>
+          <h2>L'orbe de Windows Vista, de retour</h2>
+          <p>LogonVistaOrb est un logiciel libre qui ramène l'animation de démarrage de Vista sur Windows&nbsp;10 et les versions suivantes. J'y ai contribué en C#, et mes changements ont été intégrés au projet d'origine en septembre&nbsp;2025.</p>
+          <ul class="bullets vista-list">
+            <li>Correction d'un plantage sur les Windows qui ne sont pas en anglais</li>
+            <li>Nouveaux sons&nbsp;: ouverture, fermeture, verrouillage et déverrouillage de session</li>
+            <li>Fenêtre de réglages réorganisée, avec de nouvelles options</li>
+          </ul>
+          <dl class="figures">
+            <div><dt>lignes ajoutées</dt><dd>1&nbsp;928</dd></div>
+            <div><dt>fichiers modifiés</dt><dd>39</dd></div>
+          </dl>
+          <p class="actions"><a class="button" href="https://github.com/Ben2557/LogonVistaOrb" target="_blank" rel="noopener">Voir le code<span class="sr"> (nouvel onglet)</span></a><a class="button button-quiet" href="https://github.com/xxxman360/LogonVistaOrb/pull/8" target="_blank" rel="noopener">Voir ma contribution<span class="sr"> (nouvel onglet)</span></a></p>
+        </div>
+        <svg class="art vista orb-art" viewBox="0 0 300 220" aria-hidden="true"><rect class="o" x="24" y="14" width="252" height="156" rx="8"/><rect class="s" x="34" y="24" width="232" height="136" rx="3"/><path class="w" d="M150 170v22M104 200h92"/><g class="orb"><circle cx="150" cy="86" r="36" fill="none" stroke="#faedcb" stroke-width="2.5"/><circle cx="150" cy="86" r="26" fill="#faedcb" fill-opacity="0.16"/><g class="orb-lights" fill="#ffd166"><circle cx="150" cy="66" r="7"/><circle cx="170" cy="86" r="7" fill="#faedcb"/><circle cx="150" cy="106" r="7"/><circle cx="130" cy="86" r="7" fill="#faedcb"/></g></g><path class="note1" d="M206 74V52l16-4v22M206 74a5 4 0 1 1-6-4M222 70a5 4 0 1 1-6-4" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M116 140h68" stroke="#faedcb" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.6"/></svg>
       </div>
     </section>
 
     <section class="panel">
       <div class="wrap section split">
         <div>
-          <h2>Silent Hunter, en assembleur</h2>
+          <h2>Silent Hunter, du mod à l'assembleur</h2>
           <ul class="repos">
+            <li>
+              <h3><a href="https://www.subsim.com/radioroom/showthread.php?p=2628502#post2628502" target="_blank" rel="noopener">La Grande Guerre de Surface (LGGS)<span class="sr"> (nouvel onglet)</span></a></h3>
+              <p>Mon pack pour Silent Hunter 4, publié en 2019 après environ six mois de travail. Il permet de commander des navires de guerre et des cargos de quatre marines, en mission rapide comme en carrière.</p>
+            </li>
             <li>
               <h3><a href="https://github.com/Ben2557/CE-Table-SH3" target="_blank" rel="noopener">Extension pour Silent Hunter 3<span class="sr"> (nouvel onglet)</span></a></h3>
               <p>Injection de code pour ajouter des fonctions au simulateur.</p>
@@ -90,21 +144,21 @@
               <p>Même démarche, pour la version avec l'extension U-Boat Missions.</p>
             </li>
           </ul>
-          <p>Je participe au forum spécialisé <a href="https://www.subsim.com/radioroom/showthread.php?p=2628502#post2628502" target="_blank" rel="noopener">SUBSIM<span class="sr"> (nouvel onglet)</span></a>.</p>
+          <p>J'ai publié LGGS sur deux forums spécialisés, <a href="https://www.subsim.com/radioroom/showthread.php?p=2628502#post2628502" target="_blank" rel="noopener">SUBSIM<span class="sr"> (nouvel onglet)</span></a> et <a href="https://www.mille-sabords.com/viewtopic.php?t=59380" target="_blank" rel="noopener">Mille-Sabords<span class="sr"> (nouvel onglet)</span></a>.</p>
         </div>
-        <svg class="boat" viewBox="0 0 360 260" aria-hidden="true"><path class="faint" d="M0 118H360M0 168H360M0 218H360"/><path d="M0 62q15-12 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0"/><path class="hull" d="M22 176c26-24 62-32 112-32h112c44 0 76 10 96 28c-22 18-56 26-98 26H122c-46 0-80-8-100-22z"/><path class="hull" d="M150 144l8-32h52l10 32z"/><path d="M176 112V44h16M194 112V72M92 146V132h24M118 145V132M64 154L150 114M212 114L318 156"/><path class="faint" d="M150 160v26M210 160v26M100 164v18M258 162v20"/><path d="M22 176l-14-16v32zM296 186l22 14"/></svg>
+        <div class="scene"><svg class="boat" viewBox="0 0 410 260" aria-hidden="true"><path class="faint" d="M0 118H410M0 168H410M0 218H410"/><g class="ship"><path class="hull" d="M246 50h132l-12 16H260z"/><path d="M288 50V38h14V24h9v14h20v12M306 24v-9M266 50v-7h14v7M344 50v-7h14v7M266 45l-15-4M358 45l15-4"/></g><path class="wave" d="M-60 62q15-12 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0"/><path class="beam" d="M340 172L420 134V210Z"/><path class="echo e1" d="M356 158a20 20 0 0 1 0 28"/><path class="echo e2" d="M370 148a34 34 0 0 1 0 48"/><path class="echo e3" d="M384 138a48 48 0 0 1 0 68"/><g class="sub"><path class="hull" d="M22 176c26-24 62-32 112-32h112c44 0 76 10 96 28c-22 18-56 26-98 26H122c-46 0-80-8-100-22z"/><path class="hull" d="M150 144l8-32h52l10 32z"/><path d="M176 112V44h16M194 112V72M92 146V132h24M118 145V132M64 154L150 114M212 114L318 156"/><path class="faint" d="M150 160v26M210 160v26M100 164v18M258 162v20"/><path d="M22 176l-14-16v32zM296 186l22 14"/></g></svg><div class="games"><div><svg class="game" viewBox="0 0 150 196" role="img" aria-label="Jaquette de Silent Hunter III"><path d="M8 16l12-6v178l-12-8z" fill="#0d2d3f"/><g class="front"><image href="assets/images/silent-hunter-3.jpg" x="20" y="10" width="126" height="178" preserveAspectRatio="none"/></g></svg><p>Silent Hunter III</p></div><div><svg class="game" viewBox="0 0 150 196" role="img" aria-label="Jaquette de Silent Hunter 4 Gold"><path d="M8 16l12-6v178l-12-8z" fill="#2a2a24"/><g class="front"><image href="assets/images/silent-hunter-4-gold.jpg" x="20" y="10" width="126" height="178" preserveAspectRatio="none"/></g></svg><p>Silent Hunter 4 Gold</p></div></div><p class="credit">Jaquettes&nbsp;: © Ubisoft, reproduites pour illustrer les jeux concernés.</p></div>
       </div>
     </section>
 
     <section class="section">
       <div class="wrap">
         <h2>En l'air depuis mes 6 ans</h2>
-        <p class="lead">J'ai commencé avec des avions en polystyrène, ceux qui pardonnent les atterrissages ratés. Aujourd'hui, je filme avec deux drones.</p>
+        <p class="lead">J'ai commencé avec de petits hélicoptères télécommandés. Aujourd'hui, je filme avec deux drones.</p>
         <ul class="flights">
           <li>
-            <svg class="art" viewBox="0 0 320 213" aria-hidden="true"><path class="w" d="M20 176h280M36 58h44M24 78h30"/><path class="o" d="M78 118c26-22 74-28 118-20l74 10 14-40h18l-6 58c-40 10-124 18-176 10-24-4-40-10-42-18z"/><path class="s" d="M136 116l56-4 44 44h-26z"/><path class="o" d="M150 97l30-46h22l-6 47"/><path class="a" d="M74 88v56"/></svg>
+            <svg class="art" viewBox="0 0 320 213" aria-hidden="true"><path class="w" d="M20 186h280M30 52h34M250 150h34"/><g class="heli"><path class="o" d="M178 100L270 86l8 9-96 30z"/><path class="o" d="M80 122c0-30 30-46 66-46 32 0 52 16 52 40 0 22-20 34-50 34h-40c-18 0-28-12-28-28z"/><path class="s" d="M90 118c2-20 20-32 44-34v34z"/><path class="w" d="M146 76V58M112 150v16M166 150v16M92 168h94c6 0 10-4 12-8"/><path class="a rotor" d="M64 56h164"/><path class="a tail" d="M276 68v44"/></g></svg>
             <h3>Modèles réduits</h3>
-            <p>Des avions légers en polystyrène, pour apprendre à piloter.</p>
+            <p>De petits hélicoptères, pour apprendre à piloter.</p>
           </li>
           <li>
             <img src="assets/images/parrot-disco.jpg" width="960" height="539" loading="lazy" alt="Parrot Disco noir et blanc, une aile volante à hélice arrière, exposé avec sa télécommande">
@@ -128,7 +182,7 @@
 
     <section class="soft">
       <div class="wrap section">
-        <h2>215 randonnées au compteur</h2>
+        <h2 class="counter">215 randonnées au compteur</h2>
         <p class="lead">Presque toutes entre Dijon et la frontière suisse, avec Besançon pour point de départ favori.</p>
         <dl class="figures">
           <div><dt>parcourus</dt><dd>1&nbsp;661&nbsp;km</dd></div>
@@ -164,7 +218,7 @@
             <p><a href="https://www.visorando.com/randonnee-77195282/" target="_blank" rel="noopener">Voir l'itinéraire sur Visorando<span class="sr"> (nouvel onglet)</span></a></p>
           </div>
           <svg class="profile" viewBox="0 0 560 190" role="img" aria-label="Profil de la boucle : départ à 442 mètres, descente à 411 mètres, point haut à 462 mètres vers 4,6 kilomètres, puis retour à 441 mètres.">
-            <path class="ground" d="M20 83L40 91L121 132L180 131L233 116L284 102L336 51L391 92L479 136L497 126L540 84L540 160L20 160Z"/><path class="ridge" d="M20 83L40 91L121 132L180 131L233 116L284 102L336 51L391 92L479 136L497 126L540 84"/>
+            <path class="ground" d="M20 83L40 91L121 132L180 131L233 116L284 102L336 51L391 92L479 136L497 126L540 84L540 160L20 160Z"/><path class="ridge" d="M20 83L40 91L121 132L180 131L233 116L284 102L336 51L391 92L479 136L497 126L540 84"/><g class="walker"><circle cx="0" cy="-19" r="4.5"/><path d="M0-14L-1-6M-1-6L-5 0M-1-6L4 0M0-12L6-7M7-11L8 0"/></g>
             <circle cx="20" cy="83" r="5"/><circle cx="336" cy="51" r="5"/><circle cx="540" cy="84" r="5"/>
             <text x="20" y="66" class="r">442 m</text><text x="336" y="34">462 m</text><text x="540" y="66" class="l">441 m</text>
             <text x="20" y="182" class="r">Départ</text><text x="540" y="182" class="l">7,55 km</text>
@@ -174,9 +228,10 @@
     </section>
     <section class="section">
       <div class="wrap now">
-        <div>
+        <div class="vista-box">
           <h2>L'histoire au cinéma</h2>
           <p>J'aime les films historiques. En cours d'anglais, j'ai présenté <cite>Dunkerque</cite>, de Christopher Nolan&nbsp;: l'évacuation de 1940, vécue depuis la plage, la mer et le ciel.</p>
+          <svg class="art vista" viewBox="0 0 300 200" aria-hidden="true"><path class="s" d="M34 62L252 24l5 22L38 84z"/><path d="M62 57l14 20M102 50l14 20M142 43l14 20M182 36l14 20M222 29l14 20" fill="none" stroke="#faedcb" stroke-width="9"/><rect class="o" x="36" y="84" width="224" height="98" rx="4"/><path class="w" d="M36 156q14-9 28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0"/><path class="o" d="M74 146h84l-10 16H86z"/><path class="w" d="M100 146v-14h14v-10h8v24"/><path class="a" d="M184 116l44-10M196 104l14 20M220 102l8 10M92 114c8-8 16-8 24-4"/></svg>
         </div>
         <ul class="docs">
           <li><a href="assets/docs/anglais-dunkirk.pdf" target="_blank" rel="noopener"><span class="cover"><img src="assets/docs/couvertures/anglais-dunkirk.jpg" width="420" height="236" alt="" loading="lazy"></span><span class="about"><b>Dunkirk, a masterpiece of survival</b> <small>PDF de 10&nbsp;pages, 2,0&nbsp;Mo</small> <i>Lire le document<span class="sr"> (nouvel onglet)</span></i></span></a></li>
