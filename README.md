@@ -1,4 +1,6 @@
-# Portfolio de Benjamin Bruat
+# Portfolio de Benjamin BRUAT
+
+En ligne : https://ben2557.github.io
 
 Site statique en HTML, CSS et JavaScript, sans dépendance ni étape de compilation.
 
