@@ -10,7 +10,9 @@ Site statique en HTML, CSS et JavaScript, sans dépendance ni étape de compilat
 - les PDF et les sites externes s'ouvrent dans un nouvel onglet : ajouter `target="_blank" rel="noopener"` et `<span class="sr"> (nouvel onglet)</span>` à chaque nouveau lien
 - `site.js` : bouton clair/sombre, menu mobile et schémas à explorer
 - `mentions-legales.html`, `404.html` (page d'erreur, adresses absolues), `sitemap.xml` et `robots.txt` (à compléter à chaque nouvelle page)
-- `assets/` : images, icône, vidéo et documents PDF (`assets/docs/`, informations sensibles masquées ; `couvertures/` contient la première page de chaque PDF, en image)
+- `assets/images/` : photos, icône et image d'aperçu
+- `assets/videos/` : vidéo du tube mobile
+- `assets/docs/` : documents PDF, informations sensibles masquées ; `couvertures/` contient une page de chaque PDF, en image
 
 La barre du haut et le pied de page sont répétés dans chaque page : une modification doit être reportée dans tous les fichiers HTML.
 
@@ -18,8 +20,8 @@ Pour le voir en local, ouvrir `index.html` dans un navigateur.
 
 ## Crédits
 
-- `assets/parrot-disco.jpg` : Maurizio Pesce, CC BY 2.0, via Wikimedia Commons
-- `assets/dji-mini-3.jpg` : ZLEA, CC BY-SA 4.0, via Wikimedia Commons
+- `assets/images/parrot-disco.jpg` : Maurizio Pesce, CC BY 2.0, via Wikimedia Commons
+- `assets/images/dji-mini-3.jpg` : ZLEA, CC BY-SA 4.0, via Wikimedia Commons
 - Contours des cartes : IGN, Admin Express, Licence ouverte
 
 ## Aperçu des liens
