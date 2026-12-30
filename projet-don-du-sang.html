@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Un site pour le don du sang | Benjamin Bruat</title>
+  <meta name="description" content="Projet de BTS : une infrastructure web redondante avec répartition de charge, pour la sensibilisation au don du sang.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Un site pour le don du sang | Benjamin Bruat">
+  <meta property="og:description" content="Projet de BTS : une infrastructure web redondante avec répartition de charge, pour la sensibilisation au don du sang.">
+  <meta property="og:url" content="https://ben2557.github.io/projet-don-du-sang.html">
+  <meta property="og:image" content="https://ben2557.github.io/assets/apercu.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Benjamin Bruat, ingénieur systèmes et réseaux, orienté cyberdéfense">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html">Benjamin Bruat</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="onglets">Menu</button>
+      <nav class="tabs" id="onglets" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="experiences.html">Expériences</a>
+        <details class="group">
+          <summary>Projets</summary>
+          <div>
+            <a href="projets.html" aria-current="true">Projets professionnels</a>
+            <a href="projets-personnels.html">Projets personnels</a>
+            <a href="documents.html">Documents</a>
+          </div>
+        </details>
+        <a href="competences.html">Compétences</a>
+        <a href="formations.html">Formations</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Changer de thème">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <header class="page-head">
+      <div class="wrap">
+        <p class="back"><a href="projets.html#etudes">Projets d'études</a></p>
+        <h1>Un site pour le don du sang</h1>
+        <p>Un site de sensibilisation qui doit rester en ligne, même si un serveur tombe. Un PPE (projet personnalisé encadré) mené à quatre pendant mon BTS à Dole, en 2022.</p>
+        <div class="actions"><a class="button" href="#documents">Lire les 6 documents</a></div>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Explorer l'infrastructure</h2>
+        <p class="lead">Choisissez un élément du schéma, ou coupez un serveur web pour voir ce qui se passe.</p>
+        <div class="explore">
+          <div class="explore-map" tabindex="0" role="region" aria-label="Schéma de l'infrastructure, défilable horizontalement">
+            <ol class="stages">
+              <li><a href="#repartiteur">Fonctionnement normal</a></li>
+              <li><a href="#panne">Couper le serveur web 1</a></li>
+            </ol>
+            <svg class="wide" viewBox="0 0 1000 440" aria-label="Schéma de l'infrastructure">
+              <g class="zone"><rect x="350" y="10" width="640" height="250" rx="10"/><rect x="350" y="290" width="640" height="140" rx="10"/><text x="372" y="38">DMZ</text><text x="372" y="318">Réseau interne</text></g>
+              <g class="w"><path d="M120 135H170M300 135H375M235 170V370H375M520 370H590M670 200V340M750 80H770V370H750"/><path class="to-web1" d="M520 135H560V80H590"/><path class="to-web2" d="M520 135H560V170H590"/></g>
+              <g class="static"><rect x="20" y="110" width="100" height="50" rx="25"/><text x="70" y="140">Internet</text></g>
+              <a href="#parefeu"><rect x="170" y="100" width="130" height="70" rx="6"/><text x="235" y="131">Pare-feu</text><text class="sub" x="235" y="152">pfSense</text></a>
+              <a href="#repartiteur"><rect x="375" y="100" width="145" height="70" rx="6"/><text x="447" y="131">Répartiteur</text><text class="sub" x="447" y="152">de charge</text></a>
+              <a href="#web" class="web1" data-for="panne"><rect x="590" y="50" width="160" height="60" rx="6"/><text x="670" y="86">Serveur web 1</text></a>
+              <a href="#web2"><rect x="590" y="140" width="160" height="60" rx="6"/><text x="670" y="176">Serveur web 2</text></a>
+              <a href="#nextcloud"><rect x="810" y="50" width="160" height="60" rx="6"/><text x="890" y="76">Nextcloud</text><text class="sub" x="890" y="97">partage de fichiers</text></a>
+              <a href="#glpi"><rect x="810" y="140" width="160" height="60" rx="6"/><text x="890" y="166">GLPI</text><text class="sub" x="890" y="187">demandes d'assistance</text></a>
+              <a href="#sauvegarde"><rect x="375" y="340" width="145" height="60" rx="6"/><text x="447" y="366">Sauvegarde</text><text class="sub" x="447" y="387">de la base</text></a>
+              <a href="#base"><rect x="590" y="340" width="160" height="60" rx="6"/><text x="670" y="366">Base de données</text><text class="sub" x="670" y="387">MariaDB</text></a>
+              <a href="#supervision"><rect x="810" y="340" width="160" height="60" rx="6"/><text x="890" y="366">Checkmk</text><text class="sub" x="890" y="387">supervision</text></a>
+              <path class="crash" d="M640 56l60 48M700 56l-60 48"/>
+            </svg>
+          </div>
+          <div class="explore-info" aria-live="polite">
+            <section id="repartiteur"><h3>Répartiteur de charge</h3><p>Il reçoit les visites et les distribue entre les deux serveurs web. Les visiteurs ne voient qu'une seule adresse.</p></section>
+            <section id="panne"><h3>Le serveur web 1 est coupé</h3><p>Le répartiteur envoie toutes les visites vers le second serveur. Le site reste en ligne pendant la réparation.</p></section>
+            <section id="parefeu"><h3>Pare-feu</h3><p>Un pfSense sépare Internet, la zone exposée (DMZ) et le réseau interne.</p></section>
+            <section id="web"><h3>Serveur web 1</h3><p>Il héberge le site de sensibilisation au don du sang et de moelle osseuse, développé avec Laravel.</p></section>
+            <section id="web2"><h3>Serveur web 2</h3><p>Une copie du premier serveur, prête à prendre toute la charge.</p></section>
+            <section id="nextcloud"><h3>Nextcloud</h3><p>Un espace de partage de fichiers, avec des groupes et des droits par utilisateur. J'en ai rédigé la procédure d'installation.</p></section>
+            <section id="glpi"><h3>GLPI</h3><p>L'outil de suivi des demandes d'assistance. J'en ai aussi rédigé la procédure d'installation.</p></section>
+            <section id="base"><h3>Base de données</h3><p>Elle est placée sur le réseau interne, hors de la zone exposée. Les serveurs web viennent y lire les données.</p></section>
+            <section id="sauvegarde"><h3>Sauvegarde</h3><p>Un serveur dédié conserve une copie de la base de données.</p></section>
+            <section id="supervision"><h3>Checkmk</h3><p>Il surveille l'état des serveurs et signale les anomalies.</p></section>
+          </div>
+        </div>
+        <p class="note">Schéma redessiné d'après notre plan d'origine et simplifié, sans adressage. L'ensemble était virtualisé sous Proxmox.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap now">
+        <h2>Ma part du travail</h2>
+        <ul class="rows">
+          <li><h3>Les fichiers partagés</h3><p>J'ai installé Nextcloud, créé les comptes, puis réglé les droits et l'espace de chacun.</p></li>
+          <li><h3>L'assistance</h3><p>J'ai mis en place GLPI et ouvert un accès aux développeurs du site, pour qu'ils y déposent leurs demandes.</p></li>
+          <li><h3>Le planning</h3><p>J'ai tenu le diagramme de Gantt de l'équipe. Du travail s'est ajouté après la signature du cahier des charges&nbsp;: il a fallu le caser.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="soft" id="documents">
+      <div class="wrap section now">
+        <div>
+          <h2>Les documents</h2>
+          <p>J'ai rédigé les procédures Nextcloud et GLPI. Les autres documents viennent du travail de l'équipe.</p>
+        </div>
+        <ul class="docs">
+          <li><a href="assets/docs/dole-ppe-4-oral.pdf"><span class="cover"><img src="assets/docs/couvertures/dole-ppe-4-oral.jpg" width="420" height="236" alt="" loading="lazy"></span><span class="about"><b>Oral final de l'équipe</b> <small>PDF de 31&nbsp;pages, 1,4&nbsp;Mo</small> <i>Lire le document</i></span></a></li>
+          <li><a href="assets/docs/dole-ppe-4-cahier-des-charges.pdf"><span class="cover"><img src="assets/docs/couvertures/dole-ppe-4-cahier-des-charges.jpg" width="297" height="420" alt="" loading="lazy"></span><span class="about"><b>Cahier des charges</b> <small>PDF de 3&nbsp;pages, 404&nbsp;Ko</small> <i>Lire le document</i></span></a></li>
+          <li><a href="assets/docs/dole-procedure-nextcloud.pdf"><span class="cover"><img src="assets/docs/couvertures/dole-procedure-nextcloud.jpg" width="297" height="420" alt="" loading="lazy"></span><span class="about"><b>Procédure Nextcloud</b> <small>PDF de 12&nbsp;pages, 1,7&nbsp;Mo</small> <i>Lire le document</i></span></a></li>
+          <li><a href="assets/docs/dole-procedure-glpi.pdf"><span class="cover"><img src="assets/docs/couvertures/dole-procedure-glpi.jpg" width="297" height="420" alt="" loading="lazy"></span><span class="about"><b>Procédure GLPI</b> <small>PDF de 9&nbsp;pages, 725&nbsp;Ko</small> <i>Lire le document</i></span></a></li>
+          <li><a href="assets/docs/dole-procedure-checkmk.pdf"><span class="cover"><img src="assets/docs/couvertures/dole-procedure-checkmk.jpg" width="297" height="420" alt="" loading="lazy"></span><span class="about"><b>Procédure Checkmk</b> <small>PDF de 14&nbsp;pages, 2,1&nbsp;Mo</small> <i>Lire le document</i></span></a></li>
+          <li><a href="assets/docs/dole-procedure-git.pdf"><span class="cover"><img src="assets/docs/couvertures/dole-procedure-git.jpg" width="297" height="420" alt="" loading="lazy"></span><span class="about"><b>Procédure Git</b> <small>PDF de 2&nbsp;pages, 275&nbsp;Ko</small> <i>Lire le document</i></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+
+    <nav class="next" aria-label="Projet suivant">
+      <div class="wrap"><a href="projet-tennis.html">Projet suivant&nbsp;: services numériques d'un club de tennis</a></div>
+    </nav>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Benjamin Bruat, Besançon</p>
+      <ul>
+        <li><a href="mailto:benjamin.bruat@live.fr">E-mail</a></li>
+        <li><a href="https://www.linkedin.com/in/benjamin-bruat-48789430a">LinkedIn</a></li>
+        <li><a href="https://github.com/Ben2557">GitHub</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

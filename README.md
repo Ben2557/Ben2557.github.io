@@ -1,0 +1,24 @@
+# Portfolio de Benjamin Bruat
+
+Site statique en HTML, CSS et JavaScript, sans dépendance ni étape de compilation.
+
+- une page HTML par onglet, `index.html` étant l'accueil ; l'onglet Projets regroupe `projets.html` (professionnels et études) et `projets-personnels.html`
+- `projet-*.html` : une page détaillée par projet, avec un schéma à explorer
+- `style.css` : mise en forme, avec les couleurs des modes clair et sombre en tête de fichier
+- `site.js` : bouton clair/sombre, menu mobile et schémas à explorer
+- `mentions-legales.html`, `404.html` (page d'erreur, adresses absolues), `sitemap.xml` et `robots.txt` (à compléter à chaque nouvelle page)
+- `assets/` : images, icône, vidéo et documents PDF (`assets/docs/`, informations sensibles masquées ; `couvertures/` contient la première page de chaque PDF, en image)
+
+La barre du haut et le pied de page sont répétés dans chaque page : une modification doit être reportée dans tous les fichiers HTML.
+
+Pour le voir en local, ouvrir `index.html` dans un navigateur.
+
+## Crédits
+
+- `assets/parrot-disco.jpg` : Maurizio Pesce, CC BY 2.0, via Wikimedia Commons
+- `assets/dji-mini-3.jpg` : ZLEA, CC BY-SA 4.0, via Wikimedia Commons
+- Contours des cartes : IGN, Admin Express, Licence ouverte
+
+## Aperçu des liens
+
+Les balises `og:url` et `og:image` de chaque page contiennent `https://ben2557.github.io/`. À modifier si le site est publié à une autre adresse.

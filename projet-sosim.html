@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automatisation et segmentation chez SOSIM | Benjamin Bruat</title>
+  <meta name="description" content="Projet d'alternance : segmentation du réseau d'un centre de formation en six zones et installation automatisée des postes.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Automatisation et segmentation chez SOSIM | Benjamin Bruat">
+  <meta property="og:description" content="Projet d'alternance : segmentation du réseau d'un centre de formation en six zones et installation automatisée des postes.">
+  <meta property="og:url" content="https://ben2557.github.io/projet-sosim.html">
+  <meta property="og:image" content="https://ben2557.github.io/assets/apercu.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Benjamin Bruat, ingénieur systèmes et réseaux, orienté cyberdéfense">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html">Benjamin Bruat</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="onglets">Menu</button>
+      <nav class="tabs" id="onglets" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="experiences.html">Expériences</a>
+        <details class="group">
+          <summary>Projets</summary>
+          <div>
+            <a href="projets.html" aria-current="true">Projets professionnels</a>
+            <a href="projets-personnels.html">Projets personnels</a>
+            <a href="documents.html">Documents</a>
+          </div>
+        </details>
+        <a href="competences.html">Compétences</a>
+        <a href="formations.html">Formations</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Changer de thème">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <header class="page-head">
+      <div class="wrap">
+        <p class="back"><a href="projets.html">Projets professionnels</a></p>
+        <h1>Automatisation et segmentation</h1>
+        <p>Transformer le réseau unique d'un centre de formation en zones protégées, et confier aux scripts l'installation des postes. Mon projet d'alternance chez SOSIM, mené seul d'octobre 2023 à juin 2024.</p>
+        <div class="actions"><a class="button" href="#documents">Lire mon mémoire et ma soutenance</a></div>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>D'un seul réseau à six zones</h2>
+        <p class="lead">SOSIM forme des secrétaires médicales et dépanne des cabinets de médecins. Au départ, tous ses appareils partageaient le même réseau. Comparez avant et après, ou choisissez une zone.</p>
+        <div class="explore">
+          <div class="explore-map" tabindex="0" role="region" aria-label="Schéma du réseau, défilable horizontalement">
+            <ol class="stages">
+              <li><a href="#avant">Avant</a></li>
+              <li><a href="#apres">Après</a></li>
+            </ol>
+            <svg class="wide seg" viewBox="0 0 1000 400" aria-label="Schéma du réseau">
+              <g class="zone before"><rect x="375" y="12" width="615" height="376" rx="10"/><text x="395" y="40">Un seul réseau</text></g>
+              <g class="zone after"><rect x="390" y="50" width="190" height="110" rx="10"/><rect x="590" y="50" width="190" height="110" rx="10"/><rect x="790" y="50" width="190" height="110" rx="10"/><rect x="390" y="250" width="190" height="110" rx="10"/><rect x="590" y="250" width="190" height="110" rx="10"/><rect x="790" y="250" width="190" height="110" rx="10"/></g>
+              <g class="w"><path d="M120 205H170M310 205H885M485 150V260M685 150V260M885 150V260"/></g>
+              <g class="static"><rect x="20" y="180" width="100" height="50" rx="25"/><text x="70" y="210">Internet</text></g>
+              <a href="#filtrage"><rect x="170" y="165" width="140" height="80" rx="6"/><g class="before"><text x="240" y="201">Box</text><text class="sub" x="240" y="222">sans filtrage interne</text></g><g class="after"><text x="240" y="201">Pare-feu</text><text class="sub" x="240" y="222">règles par zone</text></g></a>
+                <a href="#encadrement"><rect x="400" y="60" width="170" height="90" rx="6"/><text x="485" y="101">Encadrement</text><text class="sub" x="485" y="122">formateurs et bureau</text></a>
+                <a href="#apprenants"><rect x="600" y="60" width="170" height="90" rx="6"/><text x="685" y="101">Apprenants</text><text class="sub" x="685" y="122">une trentaine de postes</text></a>
+                <a href="#wifi"><rect x="800" y="60" width="170" height="90" rx="6"/><text x="885" y="101">Wi-Fi</text><text class="sub after" x="885" y="122">accès limité</text></a>
+                <a href="#serveurs"><rect x="400" y="260" width="170" height="90" rx="6"/><text x="485" y="301">Serveurs</text><text class="sub" x="485" y="322">annuaire et fichiers</text></a>
+                <a href="#sauvegardes"><rect x="600" y="260" width="170" height="90" rx="6"/><text x="685" y="301">Sauvegardes</text><text class="sub after" x="685" y="322">isolées</text></a>
+                <a href="#equipements"><rect x="800" y="260" width="170" height="90" rx="6"/><text x="885" y="301">Équipements</text><text class="sub" x="885" y="322">appareils connectés</text></a>
+            </svg>
+          </div>
+          <div class="explore-info" aria-live="polite">
+            <section id="avant"><h3>Avant</h3><p>Postes des élèves, serveurs et sauvegardes se voient tous. Un seul ordinateur infecté peut atteindre le reste.</p></section>
+            <section id="apres"><h3>Après</h3><p>Chaque groupe a son réseau. Tout échange d'une zone à l'autre passe par le pare-feu, qui n'autorise que l'utile.</p></section>
+            <section id="filtrage"><h3>Pare-feu</h3><p>J'ai choisi ce routeur pfSense à huit ports, je l'ai fait valider par le gérant, puis je l'ai configuré. Chaque règle ouverte est justifiée dans un tableau.</p></section>
+            <section id="encadrement"><h3>Encadrement</h3><p>Les postes de l'équipe accèdent à l'annuaire, aux fichiers partagés, à la messagerie et à Internet.</p></section>
+            <section id="apprenants"><h3>Apprenants</h3><p>Les ordinateurs des élèves sont séparés de ceux de l'équipe. Ils ne joignent les serveurs que pour les services dont ils ont besoin.</p></section>
+            <section id="wifi"><h3>Wi-Fi</h3><p>Les visiteurs ont leur propre accès, limité à Internet. L'équipe garde un accès à ses fichiers.</p></section>
+            <section id="serveurs"><h3>Serveurs</h3><p>Sous Windows Server 2022, ils portent l'annuaire Active Directory, les fichiers partagés et la distribution des adresses pour toutes les zones, en IPv4 et en IPv6.</p></section>
+            <section id="sauvegardes"><h3>Sauvegardes</h3><p>Leur zone est à part, car ce sont elles qui permettent de repartir après un incident. Elle ne peut contacter aucune autre zone.</p></section>
+            <section id="equipements"><h3>Équipements</h3><p>Les appareils connectés, souvent moins bien protégés que les ordinateurs, sont tenus à l'écart des données.</p></section>
+          </div>
+        </div>
+        <p class="note">Schéma simplifié, sans adressage.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Sur le terrain</h2>
+        <p class="lead">Une zone par port du routeur, et une baie entièrement recâblée et étiquetée.</p>
+        <ul class="shots">
+          <li><img src="assets/baie-avant.jpg" width="521" height="695" loading="lazy" alt="Baie de brassage remplie de câbles de toutes les couleurs, emmêlés devant les équipements"><h3>La baie avant</h3></li>
+          <li><img src="assets/baie-apres.jpg" width="726" height="968" loading="lazy" alt="La même baie après travaux : câbles regroupés, équipements visibles et prises étiquetées"><h3>La baie après</h3></li>
+          <li><img src="assets/routeur-sosim.jpg" width="675" height="900" loading="lazy" alt="Routeur noir à huit ports, avec un câble étiqueté pour chaque zone du réseau"><h3>Le nouveau routeur</h3></li>
+        </ul>
+        <dl class="figures">
+          <div><dt>de travail</dt><dd>192&nbsp;h</dd></div>
+          <div><dt>de matériel</dt><dd>280&nbsp;€</dd></div>
+          <div><dt>postes d'élèves concernés</dt><dd>Une trentaine</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="soft">
+      <div class="wrap section now">
+        <div>
+          <h2>Automatiser le reste</h2>
+          <p>Les postes étaient préparés à la main, un par un.</p>
+        </div>
+        <ul class="rows">
+          <li><h3>Installer les logiciels</h3><p>Des scripts PowerShell installent la suite logicielle avec winget et Chocolatey, sur ordre des stratégies de groupe.</p></li>
+          <li><h3>Régler tous les postes de la même façon</h3><p>Plus de vingt règles appliquent raccourcis, Wi-Fi, lecteurs réseau et paramètres à tout le parc, depuis le serveur.</p></li>
+          <li><h3>Protéger les mots de passe</h3><p>J'ai comparé plusieurs outils et retenu KeePassXC, un coffre-fort chiffré et libre.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Le temps gagné après un incident</h2>
+        <p class="lead">Durée estimée pour revenir à la normale, avant et après le projet.</p>
+        <ul class="gains">
+          <li><h3>Poste infecté à réinstaller</h3><p style="--h:4"><span>Avant</span><b>4 h</b></p><p class="new" style="--h:1"><span>Après</span><b>1 h</b></p></li>
+          <li><h3>Réseau saturé</h3><p style="--h:4"><span>Avant</span><b>4 h</b></p><p class="new" style="--h:0.5"><span>Après</span><b>30 min</b></p></li>
+          <li><h3>Erreur d'un utilisateur</h3><p style="--h:4"><span>Avant</span><b>4 h</b></p><p class="new" style="--h:1"><span>Après</span><b>1 h</b></p></li>
+        </ul>
+        <p class="note">Estimations tirées de mon mémoire de licence, et non des mesures.</p>
+        <ul class="docs" id="documents">
+          <li><a href="assets/docs/licence-memoire-sosim.pdf"><span class="cover"><img src="assets/docs/couvertures/licence-memoire-sosim.jpg" width="297" height="420" alt="" loading="lazy"></span><span class="about"><b>Mon mémoire de licence, informations sensibles masquées</b> <small>PDF de 42&nbsp;pages, 10,5&nbsp;Mo</small> <i>Lire le mémoire</i></span></a></li>
+          <li><a href="assets/docs/licence-soutenance-sosim.pdf"><span class="cover"><img src="assets/docs/couvertures/licence-soutenance-sosim.jpg" width="420" height="236" alt="" loading="lazy"></span><span class="about"><b>Soutenance de mon projet</b> <small>PDF de 27&nbsp;pages, 3,2&nbsp;Mo</small> <i>Lire le document</i></span></a></li>
+          <li><a href="assets/docs/licence-cadrage-sosim.pdf"><span class="cover"><img src="assets/docs/couvertures/licence-cadrage-sosim.jpg" width="297" height="420" alt="" loading="lazy"></span><span class="about"><b>Cadrage du projet</b> <small>PDF de 14&nbsp;pages, 2,5&nbsp;Mo</small> <i>Lire le document</i></span></a></li>
+          <li><a href="assets/docs/licence-dimension-financiere-sosim.pdf"><span class="cover"><img src="assets/docs/couvertures/licence-dimension-financiere-sosim.jpg" width="297" height="420" alt="" loading="lazy"></span><span class="about"><b>Dimension financière</b> <small>PDF de 21&nbsp;pages, 3,7&nbsp;Mo</small> <i>Lire le document</i></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="wrap section now">
+        <h2>Ce qui a résisté</h2>
+        <ul class="rows">
+          <li><h3>Des coupures en Wi-Fi</h3><p>La box renvoyait parfois vers Internet des échanges destinés aux serveurs. J'ai fait distribuer le bon chemin directement aux appareils par le DHCP&nbsp;: plusieurs semaines d'essai l'ont confirmé.</p></li>
+          <li><h3>HelloDoc, automatisé en partie</h3><p>Ce logiciel de dossiers patients exige de nombreux composants, dans un ordre précis. Certains ne pouvaient pas s'installer par script&nbsp;: cette dernière partie est restée manuelle.</p></li>
+          <li><h3>Migrer sans gêner les cours</h3><p>J'ai placé la bascule en mars, au début des stages des élèves, quand les locaux sont les plus calmes.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="next" aria-label="Projet suivant">
+      <div class="wrap"><a href="projet-mastere.html">Projet suivant&nbsp;: projets de mastère</a></div>
+    </nav>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Benjamin Bruat, Besançon</p>
+      <ul>
+        <li><a href="mailto:benjamin.bruat@live.fr">E-mail</a></li>
+        <li><a href="https://www.linkedin.com/in/benjamin-bruat-48789430a">LinkedIn</a></li>
+        <li><a href="https://github.com/Ben2557">GitHub</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

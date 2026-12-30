@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mes projets de mastère | Benjamin Bruat</title>
+  <meta name="description" content="Projets de mastère au CESI : plan de remédiation, sécurisation, portefeuille de projets et schéma directeur, en équipe et en solo.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Mes projets de mastère | Benjamin Bruat">
+  <meta property="og:description" content="Projets de mastère au CESI : plan de remédiation, sécurisation, portefeuille de projets et schéma directeur, en équipe et en solo.">
+  <meta property="og:url" content="https://ben2557.github.io/projet-mastere.html">
+  <meta property="og:image" content="https://ben2557.github.io/assets/apercu.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Benjamin Bruat, ingénieur systèmes et réseaux, orienté cyberdéfense">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html">Benjamin Bruat</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="onglets">Menu</button>
+      <nav class="tabs" id="onglets" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="experiences.html">Expériences</a>
+        <details class="group">
+          <summary>Projets</summary>
+          <div>
+            <a href="projets.html" aria-current="true">Projets professionnels</a>
+            <a href="projets-personnels.html">Projets personnels</a>
+            <a href="documents.html">Documents</a>
+          </div>
+        </details>
+        <a href="competences.html">Compétences</a>
+        <a href="formations.html">Formations</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Changer de thème">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <header class="page-head">
+      <div class="wrap">
+        <p class="back"><a href="projets.html#etudes">Projets d'études</a></p>
+        <h1>Mes projets de mastère</h1>
+        <p>Quatre entreprises fictives, des budgets à tenir et une direction à convaincre. Au CESI, de 2024 à 2026, chaque cas a donné lieu à un dossier en équipe et à un dossier en solo. J'ai obtenu le diplôme en septembre 2026.</p>
+        <div class="actions"><a class="button" href="#documents">Lire les 9 documents</a><a class="button button-quiet" href="#oraux">Voir mes oraux</a></div>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Arrêter un rançongiciel</h2>
+        <p class="lead">Dans mon plan pour SmartFactory, un industriel de 800 salariés, chaque étape de l'attaque rencontre une nouvelle défense. Suivez-la.</p>
+        <div class="explore">
+          <div class="explore-map" tabindex="0" role="region" aria-label="Schéma de l'attaque, défilable horizontalement">
+            <ol class="stages">
+              <li><a href="#hameconnage">1. Piéger</a></li>
+              <li><a href="#intrusion">2. Entrer</a></li>
+              <li><a href="#propagation">3. Se propager</a></li>
+              <li><a href="#chiffrement">4. Chiffrer</a></li>
+              <li><a href="#restauration">5. Repartir</a></li>
+            </ol>
+            <svg class="wide raid" viewBox="0 0 1000 170" aria-label="Schéma de l'attaque">
+              <g class="w"><path class="k1" d="M160 85H215"/><path class="k2" d="M365 85H420"/><path class="k3" d="M570 85H625"/><path class="k4" d="M775 85H830"/></g>
+              <g class="static"><rect x="10" y="45" width="150" height="80" rx="40"/><text x="85" y="91">Attaquant</text></g>
+              <a href="#hameconnage"><rect x="215" y="45" width="150" height="80" rx="6"/><text x="290" y="81">Messagerie</text><text class="sub" x="290" y="102">e-mails filtrés</text></a>
+              <a href="#intrusion"><rect x="420" y="45" width="150" height="80" rx="6"/><text x="495" y="81">Poste</text><text class="sub" x="495" y="102">isolé si suspect</text></a>
+              <a href="#propagation"><rect x="625" y="45" width="150" height="80" rx="6"/><text x="700" y="81">Serveurs</text><text class="sub" x="700" y="102">réseau cloisonné</text></a>
+              <a href="#restauration"><rect x="830" y="45" width="160" height="80" rx="6"/><text x="910" y="81">Sauvegardes</text><text class="sub" x="910" y="102">copie débranchée</text></a>
+              <path class="stop3" d="M582 70l30 30M612 70l-30 30"/><path class="stop4" data-for="chiffrement" d="M787 70l30 30M817 70l-30 30"/>
+            </svg>
+          </div>
+          <div class="explore-info" aria-live="polite">
+            <section id="hameconnage"><h3>1. Piéger</h3><p>L'attaquant envoie un faux e-mail à un dirigeant. Le filtre de messagerie bloque la plupart des tentatives, et les salariés s'entraînent à repérer les autres.</p></section>
+            <section id="intrusion"><h3>2. Entrer</h3><p>Une pièce jointe piégée est ouverte. L'outil de protection du poste repère un comportement anormal et coupe la machine du réseau.</p></section>
+            <section id="propagation"><h3>3. Se propager</h3><p>L'attaquant cherche les mots de passe des administrateurs pour atteindre les serveurs. Des comptes séparés par niveau et un réseau en cinq zones lui barrent la route.</p></section>
+            <section id="chiffrement"><h3>4. Chiffrer</h3><p>Si des fichiers commencent à être chiffrés en masse, la supervision donne l'alerte et coupe les accès. Les sauvegardes sur bande, débranchées, restent hors de portée.</p></section>
+            <section id="restauration"><h3>5. Repartir</h3><p>Les données sont restaurées et contrôlées, site par site. Objectif du plan&nbsp;: redémarrer en moins de quatre heures, en perdant moins d'une heure de travail.</p></section>
+          </div>
+        </div>
+        <p class="note">Architecture proposée dans un cas d'école, simplifiée ici. Elle n'a pas été déployée.</p>
+      </div>
+    </section>
+
+    <section class="soft" id="documents">
+      <div class="wrap section shelf">
+        <section>
+          <div><h2>SmartFactory</h2><p class="muted">Industrie, 800 salariés, 4 sites</p></div>
+          <div>
+            <p>Des serveurs en fin de vie, aucun réseau séparé, aucune supervision. En équipe, nous avons chiffré le renouvellement de l'infrastructure. Seul, j'ai rédigé le plan de remédiation&nbsp;: 14 chantiers sur cinq ans, pour 1,18&nbsp;million d'euros sur 1,2 disponible.</p>
+            <ul class="docs">
+              <li><a href="assets/docs/mastere-smartfactory-plan-de-remediation.pdf"><span class="cover"><img src="assets/docs/couvertures/mastere-smartfactory-plan-de-remediation.jpg" width="297" height="420" alt="" loading="lazy"></span><span class="about"><b>Plan de remédiation, en solo</b> <small>PDF de 43&nbsp;pages, 1,3&nbsp;Mo</small> <i>Lire le document</i></span></a></li>
+              <li><a href="assets/docs/mastere-smartfactory-equipe.pdf"><span class="cover"><img src="assets/docs/couvertures/mastere-smartfactory-equipe.jpg" width="297" height="420" alt="" loading="lazy"></span><span class="about"><b>Proposition d'infrastructure, en équipe</b> <small>PDF de 40&nbsp;pages, 3,1&nbsp;Mo</small> <i>Lire le document</i></span></a></li>
+            </ul>
+          </div>
+        </section>
+        <section>
+          <div><h2>Biolab</h2><p class="muted">Analyses médicales, 130 salariés</p></div>
+          <div>
+            <p>Un laboratoire qui veut quadrupler ses effectifs et manipule des données de santé. En équipe, nous avons relevé douze vulnérabilités, dont six critiques, et proposé un plan en 18 mois, bien en dessous du plafond de 900&nbsp;000&nbsp;€.</p>
+            <ul class="docs">
+              <li><a href="assets/docs/mastere-biolab-soutenance.pdf"><span class="cover"><img src="assets/docs/couvertures/mastere-biolab-soutenance.jpg" width="420" height="236" alt="" loading="lazy"></span><span class="about"><b>Conception de l'infrastructure, en solo</b> <small>PDF de 34&nbsp;pages, 2,3&nbsp;Mo</small> <i>Lire le document</i></span></a></li>
+              <li><a href="assets/docs/mastere-biolab-equipe.pdf"><span class="cover"><img src="assets/docs/couvertures/mastere-biolab-equipe.jpg" width="297" height="420" alt="" loading="lazy"></span><span class="about"><b>Plan de sécurisation, en équipe</b> <small>PDF de 46&nbsp;pages, 1,1&nbsp;Mo</small> <i>Lire le document</i></span></a></li>
+            </ul>
+          </div>
+        </section>
+        <section>
+          <div><h2>Time'Eats</h2><p class="muted">Livraison de repas, 11 projets informatiques</p></div>
+          <div>
+            <p>Trop de projets en même temps&nbsp;: lequel lancer d'abord&nbsp;? Nous avons bâti une grille de priorités et des documents communs. J'ai ensuite déroulé seul un projet de sauvegarde dans le cloud à 80&nbsp;000&nbsp;€, de la charte au bilan.</p>
+            <ul class="docs">
+              <li><a href="assets/docs/mastere-timeeats-sauvegarde-cloud.pdf"><span class="cover"><img src="assets/docs/couvertures/mastere-timeeats-sauvegarde-cloud.jpg" width="297" height="420" alt="" loading="lazy"></span><span class="about"><b>Projet de sauvegarde cloud, en solo</b> <small>PDF de 35&nbsp;pages, 937&nbsp;Ko</small> <i>Lire le document</i></span></a></li>
+              <li><a href="assets/docs/mastere-timeeats-equipe.pdf"><span class="cover"><img src="assets/docs/couvertures/mastere-timeeats-equipe.jpg" width="297" height="420" alt="" loading="lazy"></span><span class="about"><b>Gestion du portefeuille de projets, en équipe</b> <small>PDF de 31&nbsp;pages, 4,9&nbsp;Mo</small> <i>Lire le document</i></span></a></li>
+            </ul>
+          </div>
+        </section>
+        <section>
+          <div><h2>Torpier</h2><p class="muted">Mobilier en bois, sites dans cinq pays</p></div>
+          <div>
+            <p>Préparer l'informatique de 2026 à 2029 et faire accepter le changement. Dans l'équipe, j'ai comparé les référentiels de gouvernance et réparti les responsabilités. Seul, j'ai défendu le raccordement de tous les sites, en cinq projets.</p>
+            <ul class="docs">
+              <li><a href="assets/docs/mastere-torpier-soutenance.pdf"><span class="cover"><img src="assets/docs/couvertures/mastere-torpier-soutenance.jpg" width="420" height="236" alt="" loading="lazy"></span><span class="about"><b>Interconnecter les sites, en solo</b> <small>PDF de 16&nbsp;pages, 686&nbsp;Ko</small> <i>Lire le document</i></span></a></li>
+              <li><a href="assets/docs/mastere-torpier-equipe.pdf"><span class="cover"><img src="assets/docs/couvertures/mastere-torpier-equipe.jpg" width="297" height="420" alt="" loading="lazy"></span><span class="about"><b>Schéma directeur, en équipe</b> <small>PDF de 36&nbsp;pages, 1,4&nbsp;Mo</small> <i>Lire le document</i></span></a></li>
+              <li><a href="assets/docs/mastere-torpier-oral-equipe.pdf"><span class="cover"><img src="assets/docs/couvertures/mastere-torpier-oral-equipe.jpg" width="420" height="236" alt="" loading="lazy"></span><span class="about"><b>Soutenance du schéma directeur, en équipe</b> <small>PDF de 26&nbsp;pages, 727&nbsp;Ko</small> <i>Lire le document</i></span></a></li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section" id="oraux">
+      <div class="wrap now">
+        <div>
+          <h2>Mes oraux</h2>
+          <p>Mon grand oral final portait sur la transformation digitale&nbsp;: comment peut-elle changer la stratégie d'une PME industrielle, au lieu d'informatiser ce qui existe déjà&nbsp;?</p>
+          <p>Je m'y suis préparé avec des oraux blancs sur la cybersécurité, le cloud souverain et l'énergie des datacenters.</p>
+        </div>
+        <ul class="docs">
+          <li><a href="assets/docs/mastere-grand-oral-final.pdf"><span class="cover"><img src="assets/docs/couvertures/mastere-grand-oral-final.jpg" width="420" height="236" alt="" loading="lazy"></span><span class="about"><b>Grand oral final, la transformation digitale</b> <small>PDF de 18&nbsp;pages, 600&nbsp;Ko</small> <i>Lire le document</i></span></a></li>
+          <li><a href="assets/docs/mastere-oral-facteur-humain.pdf"><span class="cover"><img src="assets/docs/couvertures/mastere-oral-facteur-humain.jpg" width="420" height="236" alt="" loading="lazy"></span><span class="about"><b>Cybersécurité&nbsp;: l'humain, clé du problème</b> <small>PDF de 9&nbsp;pages, 472&nbsp;Ko</small> <i>Lire le document</i></span></a></li>
+          <li><a href="assets/docs/mastere-oral-facteur-humain-2.pdf"><span class="cover"><img src="assets/docs/couvertures/mastere-oral-facteur-humain-2.jpg" width="420" height="236" alt="" loading="lazy"></span><span class="about"><b>L'humain et la cybersécurité, version longue</b> <small>PDF de 17&nbsp;pages, 612&nbsp;Ko</small> <i>Lire le document</i></span></a></li>
+          <li><a href="assets/docs/mastere-oral-cloud-souverain.pdf"><span class="cover"><img src="assets/docs/couvertures/mastere-oral-cloud-souverain.jpg" width="420" height="236" alt="" loading="lazy"></span><span class="about"><b>Cloud souverain, quelles garanties&nbsp;?</b> <small>PDF de 25&nbsp;pages, 1,1&nbsp;Mo</small> <i>Lire le document</i></span></a></li>
+          <li><a href="assets/docs/mastere-oral-datacenters.pdf"><span class="cover"><img src="assets/docs/couvertures/mastere-oral-datacenters.jpg" width="420" height="236" alt="" loading="lazy"></span><span class="about"><b>L'énergie des datacenters</b> <small>PDF de 12&nbsp;pages, 224&nbsp;Ko</small> <i>Lire le document</i></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="wrap section now">
+        <h2>Au-delà des dossiers</h2>
+        <ul class="rows">
+          <li><h3>Des défis de cybersécurité</h3><p>Sur la plateforme Root-Me, j'exploite des failles volontaires, comme un droit administrateur mal réglé sous Linux. Comprendre l'erreur aide à ne pas la commettre.</p></li>
+          <li><h3>Un réseau monté en groupe</h3><p>Pare-feu Fortinet, VLAN, machines virtuelles et supervision, avec un Wi-Fi où chacun s'identifie par son propre compte.</p></li>
+          <li><h3>L'automatisation du développement</h3><p>À partir d'un petit programme Python fourni, j'ai écrit la chaîne GitLab qui le teste, le construit et le publie à chaque modification.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="next" aria-label="Projet suivant">
+      <div class="wrap"><a href="projet-licence.html">Projet suivant&nbsp;: travaux de licence</a></div>
+    </nav>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Benjamin Bruat, Besançon</p>
+      <ul>
+        <li><a href="mailto:benjamin.bruat@live.fr">E-mail</a></li>
+        <li><a href="https://www.linkedin.com/in/benjamin-bruat-48789430a">LinkedIn</a></li>
+        <li><a href="https://github.com/Ben2557">GitHub</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

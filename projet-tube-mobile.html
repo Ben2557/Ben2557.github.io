@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le tube mobile | Benjamin Bruat</title>
+  <meta name="description" content="Un tube géant motorisé qui fait voler des plumes au passage d'un spectateur, conçu en équipe en terminale STI2D.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Le tube mobile | Benjamin Bruat">
+  <meta property="og:description" content="Un tube géant motorisé qui fait voler des plumes au passage d'un spectateur, conçu en équipe en terminale STI2D.">
+  <meta property="og:url" content="https://ben2557.github.io/projet-tube-mobile.html">
+  <meta property="og:image" content="https://ben2557.github.io/assets/apercu.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Benjamin Bruat, ingénieur systèmes et réseaux, orienté cyberdéfense">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html">Benjamin Bruat</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="onglets">Menu</button>
+      <nav class="tabs" id="onglets" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="experiences.html">Expériences</a>
+        <details class="group">
+          <summary>Projets</summary>
+          <div>
+            <a href="projets.html" aria-current="true">Projets professionnels</a>
+            <a href="projets-personnels.html">Projets personnels</a>
+            <a href="documents.html">Documents</a>
+          </div>
+        </details>
+        <a href="competences.html">Compétences</a>
+        <a href="formations.html">Formations</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Changer de thème">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <header class="page-head">
+      <div class="wrap">
+        <p class="back"><a href="projets.html#etudes">Projets d'études</a></p>
+        <h1>Le tube mobile</h1>
+        <p>Une installation pour un artiste&nbsp;: un tube transparent de plus de deux mètres bascule au passage d'un spectateur et met des plumes en mouvement. Un projet mené à quatre en terminale STI2D, au lycée Victor Hugo de Besançon, en 2018 et 2019.</p>
+        <div class="actions"><a class="button" href="#documents">Lire mon exposé</a><a class="button button-quiet" href="#video">Voir la vidéo</a></div>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Comment il bascule</h2>
+        <p class="lead">Un spectateur approche, le tube se libère et fait un demi-tour. Choisissez une pièce pour voir son rôle.</p>
+        <div class="explore">
+          <div class="explore-map" tabindex="0" role="region" aria-label="Schéma du tube mobile, défilable horizontalement">
+            <svg class="wide machine" viewBox="0 0 800 480" aria-label="Schéma du tube mobile">
+              <g class="chassis" aria-hidden="true"><path d="M280 455H520M345 455V230M455 455V230M345 300H455M345 345H455M345 395H455"/></g>
+              <g class="fil" aria-hidden="true"><path class="f-courroie" d="M180 98L372 218"/><path class="f-electroaimant" d="M180 218L342 362"/><path class="f-capteur" d="M180 408H262"/><path class="f-tube" d="M620 98H426"/><path class="f-moteur" d="M620 218L457 322"/><path class="f-batterie" d="M620 408L447 434"/></g>
+              <g class="piece p-batterie" aria-hidden="true"><rect x="355" y="422" width="90" height="28" rx="3"/><path d="M370 422v-5h9v5M421 422v-5h9v5"/></g>
+              <g class="piece p-courroie" aria-hidden="true"><path d="M373 243L431 335M425 213L447 324"/><circle cx="400" cy="230" r="30"/></g>
+              <g class="piece p-moteur" aria-hidden="true"><rect x="426" y="317" width="30" height="24" rx="4"/><circle cx="440" cy="329" r="8"/></g>
+              <g class="tube" aria-hidden="true"><rect x="377" y="50" width="46" height="360" rx="6"/><path d="M371 50h58M371 410h58"/><g transform="translate(0 -16)"><g class="plumes"><path d="M388 418q4-9 10-3M402 416q5-8 11 0M386 406q7-7 10 1M400 404q6-9 13-1M391 394q5-8 10-1M405 392q4-7 9 1M388 383q6-7 9 1M402 381q5-7 10 1"/></g></g></g>
+              <g class="piece p-electroaimant" aria-hidden="true"><rect x="338" y="353" width="26" height="18" rx="3"/><path class="tige" d="M364 362h15"/></g>
+              <g class="piece p-capteur" aria-hidden="true"><path d="M275 455V418"/><rect x="263" y="394" width="24" height="24" rx="4"/><path class="onde" d="M254 392q-8 14 0 28M243 385q-13 21 0 42"/></g>
+              <a href="#courroie"><rect x="10" y="70" width="170" height="56" rx="6"/><text x="95" y="104">Courroie</text></a>
+              <a href="#electroaimant"><rect x="10" y="190" width="170" height="56" rx="6"/><text x="95" y="224">Électroaimant</text></a>
+              <a href="#capteur"><rect x="10" y="380" width="170" height="56" rx="6"/><text x="95" y="414">Capteur</text></a>
+              <a href="#tube"><rect x="620" y="70" width="170" height="56" rx="6"/><text x="705" y="104">Tube</text></a>
+              <a href="#moteur"><rect x="620" y="190" width="170" height="56" rx="6"/><text x="705" y="224">Moteur</text></a>
+              <a href="#batterie"><rect x="620" y="380" width="170" height="56" rx="6"/><text x="705" y="414">Batterie</text></a>
+            </svg>
+          </div>
+          <div class="explore-info" aria-live="polite">
+            <section id="tube"><h3>Tube</h3><p>Transparent, long de 2,26&nbsp;mètres et lourd de 16&nbsp;kg, il pivote autour d'un axe en haut du châssis. À chaque demi-tour, les plumes retombent d'un bout à l'autre.</p></section>
+            <section id="capteur"><h3>Capteur</h3><p>Il ne déclenche le mouvement qu'au passage d'une personne. Le reste du temps, le moteur est à l'arrêt, ce qui économise la batterie.</p></section>
+            <section id="electroaimant"><h3>Électroaimant</h3><p>Au repos, sa tige bloque le tube à la verticale pour l'empêcher de tourner. Il fonctionne en 12&nbsp;volts, comme la batterie.</p></section>
+            <section id="moteur"><h3>Moteur</h3><p>Un petit moteur à courant continu, plus sobre qu'un moteur d'essuie-glace. Il est fixé au châssis, sous l'axe du tube.</p></section>
+            <section id="courroie"><h3>Courroie</h3><p>Crantée, elle relie le moteur à la grande roue fixée sur l'axe. La petite roue tourne 3,74&nbsp;fois plus vite que la grande.</p></section>
+            <section id="batterie"><h3>Batterie</h3><p>Une batterie de voiture de 12&nbsp;volts et 44&nbsp;ampères-heures, rechargée sur le secteur, alimente l'ensemble.</p></section>
+          </div>
+        </div>
+        <p class="note">Schéma de principe, redessiné d'après mon exposé.</p>
+      </div>
+    </section>
+
+    <section class="soft" id="video">
+      <div class="wrap section film">
+        <video controls muted playsinline preload="none" width="540" height="960" poster="assets/tube-mobile-video.jpg" aria-label="Le prototype bascule et les plumes retombent dans le tube, 14 secondes, sans son"><source src="assets/tube-mobile.mp4" type="video/mp4"><a href="assets/tube-mobile.mp4">Voir la vidéo du prototype</a></video>
+        <div>
+          <h2>Le prototype en marche</h2>
+          <p class="lead">Un essai en classe, en juin 2019. Le tube se redresse, bascule, puis les plumes retombent.</p>
+          <dl class="figures">
+            <div><dt>de long</dt><dd>2,26&nbsp;m</dd></div>
+            <div><dt>en tout</dt><dd>22&nbsp;kg</dd></div>
+            <div><dt>par demi-tour</dt><dd>7&nbsp;s</dd></div>
+            <div><dt>d'autonomie calculée</dt><dd>8&nbsp;jours</dd></div>
+          </dl>
+          <p class="note">Extrait de 14&nbsp;secondes, sans son.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap now">
+        <h2>De l'idée aux calculs</h2>
+        <ul class="rows">
+          <li><h3>Se répartir le travail</h3><p>Nous étions deux en option ITEC, tournée vers la conception mécanique, et deux autres élèves, en option SIN, s'occupaient de la partie numérique.</p></li>
+          <li><h3>Comprendre le besoin</h3><p>Attirer l'œil du spectateur, avec un système sûr, solide, réparable et peu gourmand en énergie.</p></li>
+          <li><h3>Concevoir en 3D</h3><p>Avec mon binôme, j'ai conçu la partie mécanique sur SolidWorks et vérifié comment chaque pièce se place et se fixe.</p></li>
+          <li><h3>Calculer</h3><p>Rapport de réduction, vitesse de la courroie et du tube, puis autonomie&nbsp;: 191&nbsp;heures en fonctionnement continu.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="soft">
+      <div class="wrap section">
+        <h2>De l'écran à l'atelier</h2>
+        <ul class="renders">
+          <li><img src="assets/tube-mobile-1.jpg" width="771" height="756" loading="lazy" alt="Image de synthèse du tube transparent incliné, porté par une colonne en bois ajourée sur un socle"><h3>Le tube et sa colonne</h3></li>
+          <li><img src="assets/tube-mobile-2.jpg" width="727" height="779" loading="lazy" alt="La même installation vue de l'autre côté, avec le mécanisme visible dans la colonne"><h3>L'autre face</h3></li>
+          <li><img src="assets/tube-mobile-moteur.jpg" width="1200" height="567" loading="lazy" alt="Photo du moteur monté sur le prototype, avec sa roue dentée et la courroie crantée"><h3>Le vrai moteur et sa courroie</h3></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="documents">
+      <div class="wrap now">
+        <div>
+          <h2>Mon exposé</h2>
+          <p>Besoin, cahier des charges, choix des pièces et calculs, en PDF.</p>
+        </div>
+        <ul class="docs">
+          <li><a href="assets/docs/sti2d-tube-mobile.pdf"><span class="cover"><img src="assets/docs/couvertures/sti2d-tube-mobile.jpg" width="420" height="236" alt="" loading="lazy"></span><span class="about"><b>Exposé sur le tube mobile</b> <small>PDF de 19&nbsp;pages, 1,2&nbsp;Mo</small> <i>Lire le document</i></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="next" aria-label="Projet suivant">
+      <div class="wrap"><a href="projet-cybersecurite.html">Projet suivant&nbsp;: plan de cybersécurité</a></div>
+    </nav>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Benjamin Bruat, Besançon</p>
+      <ul>
+        <li><a href="mailto:benjamin.bruat@live.fr">E-mail</a></li>
+        <li><a href="https://www.linkedin.com/in/benjamin-bruat-48789430a">LinkedIn</a></li>
+        <li><a href="https://github.com/Ben2557">GitHub</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

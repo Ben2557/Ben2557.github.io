@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raccorder un site distant | Benjamin Bruat</title>
+  <meta name="description" content="Installation d'une fibre, d'un routeur et d'un pare-feu pour un site distant : coordination, configuration à l'avance et tunnel chiffré.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Raccorder un site distant | Benjamin Bruat">
+  <meta property="og:description" content="Installation d'une fibre, d'un routeur et d'un pare-feu pour un site distant : coordination, configuration à l'avance et tunnel chiffré.">
+  <meta property="og:url" content="https://ben2557.github.io/projet-site-distant.html">
+  <meta property="og:image" content="https://ben2557.github.io/assets/apercu.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Benjamin Bruat, ingénieur systèmes et réseaux, orienté cyberdéfense">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html">Benjamin Bruat</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="onglets">Menu</button>
+      <nav class="tabs" id="onglets" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="experiences.html">Expériences</a>
+        <details class="group">
+          <summary>Projets</summary>
+          <div>
+            <a href="projets.html" aria-current="true">Projets professionnels</a>
+            <a href="projets-personnels.html">Projets personnels</a>
+            <a href="documents.html">Documents</a>
+          </div>
+        </details>
+        <a href="competences.html">Compétences</a>
+        <a href="formations.html">Formations</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Changer de thème">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <header class="page-head">
+      <div class="wrap">
+        <p class="back"><a href="projets.html">Projets professionnels</a></p>
+        <h1>Raccorder un site distant</h1>
+        <p>Une nouvelle fibre, un routeur et un pare-feu pour un site du groupe en région parisienne, préparés depuis Poligny.</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Le chemin d'un site à l'autre</h2>
+        <p class="lead">Les deux sites communiquent par Internet, dans un tunnel chiffré. Choisissez un élément.</p>
+        <div class="explore">
+          <div class="explore-map" tabindex="0" role="region" aria-label="Schéma de la liaison, défilable horizontalement">
+            <svg class="wide" viewBox="0 0 1000 150" aria-label="Schéma de la liaison">
+              <g class="w"><path d="M200 75H270"/><path class="t" d="M460 75H810"/></g>
+              <a href="#site"><rect x="10" y="30" width="190" height="90" rx="6"/><text x="105" y="71">Site distant</text><text class="sub" x="105" y="92">postes et réseau local</text></a>
+              <a href="#equipement"><rect x="270" y="30" width="190" height="90" rx="6"/><text x="365" y="71">Routeur et pare-feu</text><text class="sub" x="365" y="92">configurés à l'avance</text></a>
+              <a href="#tunnel"><rect x="540" y="30" width="190" height="90" rx="6"/><text x="635" y="71">Fibre</text><text class="sub" x="635" y="92">tunnel chiffré</text></a>
+              <a href="#siege"><rect x="800" y="30" width="190" height="90" rx="6"/><text x="895" y="71">Bonnet</text><text class="sub" x="895" y="92">Poligny</text></a>
+            </svg>
+          </div>
+          <div class="explore-info" aria-live="polite">
+            <section id="site"><h3>Site distant</h3><p>Tout part de ses besoins&nbsp;: j'ai étudié son réseau existant et son adressage avant de choisir la configuration.</p></section>
+            <section id="equipement"><h3>Routeur et pare-feu</h3><p>J'ai configuré l'équipement moi-même avant son envoi&nbsp;: réseau, règles de sécurité, comptes d'administration. De quoi limiter le travail à faire sur place.</p></section>
+            <section id="tunnel"><h3>Fibre et tunnel</h3><p>Le prestataire installe la fibre. Par-dessus, un tunnel IPsec chiffre tout ce qui circule entre les deux sites.</p></section>
+            <section id="siege"><h3>Bonnet</h3><p>C'est l'autre bout du tunnel. J'ai utilisé notre seconde fibre pour vérifier la communication avant d'expédier le matériel.</p></section>
+          </div>
+        </div>
+        <p class="note">Schéma de principe, sans adressage.</p>
+      </div>
+    </section>
+
+    <section class="soft">
+      <div class="wrap section now">
+        <h2>Coordonner à distance</h2>
+        <ul class="rows">
+          <li><h3>Les équipes informatiques</h3><p>S'accorder avec celles du site sur les besoins, le calendrier et le branchement.</p></li>
+          <li><h3>Le prestataire de la fibre</h3><p>Suivre l'installation avec lui et avec son sous-traitant.</p></li>
+          <li><h3>Ceux qui prendront la suite</h3><p>Documenter le nouvel équipement, pour qu'il ne dépende pas de ma mémoire.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="next" aria-label="Projet suivant">
+      <div class="wrap"><a href="projet-logiciels.html">Projet suivant&nbsp;: logiciels de la production</a></div>
+    </nav>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Benjamin Bruat, Besançon</p>
+      <ul>
+        <li><a href="mailto:benjamin.bruat@live.fr">E-mail</a></li>
+        <li><a href="https://www.linkedin.com/in/benjamin-bruat-48789430a">LinkedIn</a></li>
+        <li><a href="https://github.com/Ben2557">GitHub</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

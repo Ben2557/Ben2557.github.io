@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plan de cybersécurité | Benjamin Bruat</title>
+  <meta name="description" content="Un plan d'actions de cybersécurité priorisé : détecter, prioriser, corriger et vérifier.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Plan de cybersécurité | Benjamin Bruat">
+  <meta property="og:description" content="Un plan d'actions de cybersécurité priorisé : détecter, prioriser, corriger et vérifier.">
+  <meta property="og:url" content="https://ben2557.github.io/projet-cybersecurite.html">
+  <meta property="og:image" content="https://ben2557.github.io/assets/apercu.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Benjamin Bruat, ingénieur systèmes et réseaux, orienté cyberdéfense">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html">Benjamin Bruat</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="onglets">Menu</button>
+      <nav class="tabs" id="onglets" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="experiences.html">Expériences</a>
+        <details class="group">
+          <summary>Projets</summary>
+          <div>
+            <a href="projets.html" aria-current="true">Projets professionnels</a>
+            <a href="projets-personnels.html">Projets personnels</a>
+            <a href="documents.html">Documents</a>
+          </div>
+        </details>
+        <a href="competences.html">Compétences</a>
+        <a href="formations.html">Formations</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Changer de thème">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <header class="page-head">
+      <div class="wrap">
+        <p class="back"><a href="projets.html">Projets professionnels</a></p>
+        <h1>Plan de cybersécurité</h1>
+        <p>Réduire les risques sur toute l'infrastructure de Bonnet, avec un plan d'actions priorisé.</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="wrap now">
+        <h2>Mon rôle</h2>
+        <ul class="rows">
+          <li><h3>Construire le plan d'actions</h3><p>Recenser les actions à mener et les classer par priorité.</p></li>
+          <li><h3>Traiter les vulnérabilités</h3><p>Corriger les failles remontées par les analyses et réagir aux nouvelles failles publiées.</p></li>
+          <li><h3>Convaincre et rendre compte</h3><p>Présenter le projet au comité de direction.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="soft">
+      <div class="wrap section">
+        <h2>Le principe, un cycle continu</h2>
+        <p class="lead">Une faille corrigée aujourd'hui n'empêche pas la suivante d'apparaître demain. Choisissez une étape.</p>
+        <div class="explore">
+          <div class="explore-map" tabindex="0" role="region" aria-label="Cycle de traitement des vulnérabilités, défilable horizontalement">
+            <svg viewBox="0 0 900 230" aria-label="Cycle de traitement des vulnérabilités">
+              <g class="w"><path d="M190 75H252M420 75H482M650 75H712"/><path class="t" d="M795 120V190H105V122"/><path class="h" d="M242 65l12 10l-12 10M472 65l12 10l-12 10M702 65l12 10l-12 10"/><path class="hs" d="M95 134l10-12l10 12"/></g>
+              <a href="#detecter"><rect x="20" y="30" width="170" height="90" rx="6"/><text x="105" y="81">Détecter</text></a>
+              <a href="#prioriser"><rect x="254" y="30" width="166" height="90" rx="6"/><text x="337" y="81">Prioriser</text></a>
+              <a href="#corriger"><rect x="484" y="30" width="166" height="90" rx="6"/><text x="567" y="81">Corriger</text></a>
+              <a href="#verifier"><rect x="714" y="30" width="166" height="90" rx="6"/><text x="797" y="81">Vérifier</text></a>
+              <text class="sub" x="450" y="212">et on recommence</text>
+            </svg>
+          </div>
+          <div class="explore-info" aria-live="polite">
+            <section id="detecter"><h3>Détecter</h3><p>Analyser régulièrement les machines, surveiller les alertes et suivre les failles publiées par les éditeurs.</p></section>
+            <section id="prioriser"><h3>Prioriser</h3><p>Tout corriger en même temps est impossible. On commence par ce qui est à la fois exposé, facile à exploiter et important pour l'entreprise.</p></section>
+            <section id="corriger"><h3>Corriger</h3><p>Appliquer le correctif ou, s'il n'existe pas encore, réduire l'exposition&nbsp;: désactiver un service, filtrer un flux, isoler une machine.</p></section>
+            <section id="verifier"><h3>Vérifier</h3><p>Relancer l'analyse pour confirmer que la faille a disparu et que le service fonctionne toujours.</p></section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap now">
+        <div>
+          <h2>Ce qui est déjà fait</h2>
+          <p>Le plan est en cours. Voici ses premières étapes.</p>
+        </div>
+        <ul class="rows">
+          <li><h3>Un inventaire des vulnérabilités</h3><p>Tout le système d'information a été analysé et chaque faille classée par niveau de risque. Un agent installé à distance sur les postes complète ces analyses.</p></li>
+          <li><h3>Un nouvel antivirus sur tout le parc</h3><p>J'ai piloté le remplacement. Mon script retirait l'ancien antivirus, mais seulement après avoir vérifié que le nouveau était en place, pour ne jamais laisser une machine sans protection.</p></li>
+          <li><h3>Un plan B pour le déploiement</h3><p>La méthode prévue ne s'appliquait pas correctement sur les postes pilotes. J'en ai écrit une autre en PowerShell, et terminé les serveurs Linux à la main.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="next" aria-label="Projet suivant">
+      <div class="wrap"><a href="projet-virtualisation.html">Projet suivant&nbsp;: évolution de la virtualisation</a></div>
+    </nav>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Benjamin Bruat, Besançon</p>
+      <ul>
+        <li><a href="mailto:benjamin.bruat@live.fr">E-mail</a></li>
+        <li><a href="https://www.linkedin.com/in/benjamin-bruat-48789430a">LinkedIn</a></li>
+        <li><a href="https://github.com/Ben2557">GitHub</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

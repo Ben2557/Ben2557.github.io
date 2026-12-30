@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hébergement web | Benjamin Bruat</title>
+  <meta name="description" content="Un serveur dédié sous Hyper-V avec des environnements de production et de préproduction séparés.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Hébergement web | Benjamin Bruat">
+  <meta property="og:description" content="Un serveur dédié sous Hyper-V avec des environnements de production et de préproduction séparés.">
+  <meta property="og:url" content="https://ben2557.github.io/projet-hebergement.html">
+  <meta property="og:image" content="https://ben2557.github.io/assets/apercu.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Benjamin Bruat, ingénieur systèmes et réseaux, orienté cyberdéfense">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html">Benjamin Bruat</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="onglets">Menu</button>
+      <nav class="tabs" id="onglets" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="experiences.html">Expériences</a>
+        <details class="group">
+          <summary>Projets</summary>
+          <div>
+            <a href="projets.html" aria-current="true">Projets professionnels</a>
+            <a href="projets-personnels.html">Projets personnels</a>
+            <a href="documents.html">Documents</a>
+          </div>
+        </details>
+        <a href="competences.html">Compétences</a>
+        <a href="formations.html">Formations</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Changer de thème">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <header class="page-head">
+      <div class="wrap">
+        <p class="back"><a href="projets.html">Projets professionnels</a></p>
+        <h1>Hébergement web</h1>
+        <p>Un serveur dédié pour les plateformes web de l'entreprise, avec un espace pour tester et un autre pour publier.</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Un serveur, deux environnements</h2>
+        <p class="lead">J'ai déployé ce serveur sous Hyper-V, chez un hébergeur. Choisissez un élément pour comprendre l'organisation.</p>
+        <div class="explore">
+          <div class="explore-map" tabindex="0" role="region" aria-label="Organisation du serveur, défilable horizontalement">
+            <svg viewBox="0 0 900 320" aria-label="Organisation du serveur">
+              <g class="w"><path d="M160 160H300"/><path class="h" d="M288 150l12 10l-12 10"/></g>
+              <g class="static"><rect x="20" y="130" width="140" height="60" rx="30"/><text x="90" y="166">Visiteurs</text></g>
+              <a href="#hote"><rect x="300" y="15" width="580" height="290" rx="8"/><text x="590" y="48">Serveur dédié sous Hyper-V</text></a>
+              <a href="#production"><rect x="330" y="75" width="240" height="200" rx="6"/><text x="450" y="112">Production</text><text class="sub" x="450" y="250">ce que voit le public</text></a>
+              <a href="#preproduction"><rect x="610" y="75" width="240" height="200" rx="6"/><text x="730" y="112">Préproduction</text><text class="sub" x="730" y="250">ce que l'on teste</text></a>
+              <g class="deco"><rect x="365" y="135" width="170" height="26" rx="4"/><rect x="365" y="175" width="170" height="26" rx="4"/><rect class="dash" x="645" y="135" width="170" height="26" rx="4"/><rect class="dash" x="645" y="175" width="170" height="26" rx="4"/></g>
+              <g class="w"><path class="t" d="M610 218H572"/><path class="hs" d="M582 208l-12 10l12 10"/></g>
+            </svg>
+          </div>
+          <div class="explore-info" aria-live="polite">
+            <section id="hote"><h3>Serveur dédié</h3><p>Une machine physique réservée à l'entreprise. Hyper-V la découpe en machines virtuelles indépendantes&nbsp;: un problème sur l'une ne touche pas les autres.</p></section>
+            <section id="production"><h3>Production</h3><p>Les sites et applications ouverts aux visiteurs. Le principe&nbsp;: ne rien y changer sans l'avoir testé avant.</p></section>
+            <section id="preproduction"><h3>Préproduction</h3><p>Une copie de travail pour essayer les mises à jour. Une fois validées, elles passent en production.</p></section>
+          </div>
+        </div>
+        <p class="note">Schéma de principe.</p>
+      </div>
+    </section>
+
+    <section class="soft">
+      <div class="wrap section now">
+        <h2>Du besoin à la mise en ligne</h2>
+        <ul class="rows">
+          <li><h3>Choisir</h3><p>J'ai recueilli les besoins, défini l'architecture et réservé le serveur.</p></li>
+          <li><h3>Configurer</h3><p>Stockage, réseau, machines virtuelles et certificats, avec les mêmes soins pour la production et la préproduction.</p></li>
+          <li><h3>Protéger</h3><p>Le trafic est filtré et l'administration n'est possible que depuis des adresses connues.</p></li>
+          <li><h3>Suivre</h3><p>Sauvegardes, supervision, tests de performance et documentation font partie du projet.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="next" aria-label="Projet suivant">
+      <div class="wrap"><a href="projet-site-distant.html">Projet suivant&nbsp;: raccorder un site distant</a></div>
+    </nav>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Benjamin Bruat, Besançon</p>
+      <ul>
+        <li><a href="mailto:benjamin.bruat@live.fr">E-mail</a></li>
+        <li><a href="https://www.linkedin.com/in/benjamin-bruat-48789430a">LinkedIn</a></li>
+        <li><a href="https://github.com/Ben2557">GitHub</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

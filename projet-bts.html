@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Infrastructure segmentée sur deux sites | Benjamin Bruat</title>
+  <meta name="description" content="Projet de BTS SIO : cinq pare-feux pfSense, zones isolées, VLAN, supervision et tunnel IPsec, avec un schéma à explorer.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Infrastructure segmentée sur deux sites | Benjamin Bruat">
+  <meta property="og:description" content="Projet de BTS SIO : cinq pare-feux pfSense, zones isolées, VLAN, supervision et tunnel IPsec, avec un schéma à explorer.">
+  <meta property="og:url" content="https://ben2557.github.io/projet-bts.html">
+  <meta property="og:image" content="https://ben2557.github.io/assets/apercu.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Benjamin Bruat, ingénieur systèmes et réseaux, orienté cyberdéfense">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html">Benjamin Bruat</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="onglets">Menu</button>
+      <nav class="tabs" id="onglets" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="experiences.html">Expériences</a>
+        <details class="group">
+          <summary>Projets</summary>
+          <div>
+            <a href="projets.html" aria-current="true">Projets professionnels</a>
+            <a href="projets-personnels.html">Projets personnels</a>
+            <a href="documents.html">Documents</a>
+          </div>
+        </details>
+        <a href="competences.html">Compétences</a>
+        <a href="formations.html">Formations</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Changer de thème">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <header class="page-head">
+      <div class="wrap">
+        <p class="back"><a href="projets.html#etudes">Projets d'études</a></p>
+        <h1>Une infrastructure segmentée sur deux sites</h1>
+        <p>Une suite de travaux pratiques menés seul pendant mon BTS SIO à Besançon, de septembre 2022 à avril 2023.</p>
+        <div class="actions"><a class="button" href="#documents">Lire les 13 documents</a></div>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Explorer le réseau</h2>
+        <p class="lead">Le scénario&nbsp;: un laboratoire pharmaceutique fictif, dont il faut protéger les données et relier les sites. Choisissez un élément du schéma pour voir son rôle.</p>
+        <div class="explore">
+          <div class="explore-map" tabindex="0" role="region" aria-label="Schéma du réseau, défilable horizontalement">
+            <svg class="wide" viewBox="0 0 1000 500" aria-label="Schéma de l'infrastructure">
+              <g class="w">
+                <path d="M110 250H165M295 250H400M530 250H635M765 250H830M347 250V350M465 280V350M700 280V350M230 220V192H700V220M465 220V165M465 110V72M910 225V180M910 275V450"/>
+                <path class="t" d="M205 280V385H140"/>
+              </g>
+              <g class="static"><rect x="10" y="225" width="100" height="50" rx="25"/><text x="60" y="255">Internet</text></g>
+              <text class="note" x="150" y="410">Tunnel IPsec</text>
+              <a href="#pf-externe"><rect x="165" y="220" width="130" height="60" rx="6"/><text x="230" y="246">Pare-feu</text><text x="230" y="266">externe</text></a>
+              <a href="#relais"><rect x="288" y="350" width="112" height="70" rx="6"/><text x="344" y="381">Relais</text><text class="sub" x="344" y="402">proxy</text></a>
+              <a href="#pf-intermediaire"><rect x="400" y="220" width="130" height="60" rx="6"/><text x="465" y="246">Pare-feu</text><text x="465" y="266">intermédiaire</text></a>
+              <a href="#services-entrants"><rect x="412" y="350" width="130" height="70" rx="6"/><text x="477" y="381">Zone exposée</text><text class="sub" x="477" y="402">deux serveurs web</text></a>
+              <a href="#pf-interne"><rect x="635" y="220" width="130" height="60" rx="6"/><text x="700" y="246">Pare-feu</text><text x="700" y="266">interne</text></a>
+              <a href="#services-internes"><rect x="630" y="350" width="140" height="70" rx="6"/><text x="700" y="381">Zone interne</text><text class="sub" x="700" y="402">base de données</text></a>
+              <a href="#administration"><rect x="345" y="10" width="240" height="62" rx="6"/><text x="465" y="37">Administration</text><text class="sub" x="465" y="58">Zabbix, ELK, journaux</text><rect x="400" y="110" width="130" height="55" rx="6"/><text x="465" y="143">Pare-feu admin</text></a>
+              <a href="#reseau-interne"><rect x="830" y="130" width="160" height="50" rx="6"/><text x="910" y="160">SI interne</text><rect x="830" y="225" width="160" height="50" rx="6"/><text x="910" y="255">Routeur inter-VLAN</text><rect x="830" y="300" width="160" height="46" rx="6"/><text x="910" y="328">Communication</text><rect x="830" y="360" width="160" height="46" rx="6"/><text x="910" y="388">Comptabilité et RH</text><rect x="830" y="420" width="160" height="46" rx="6"/><text x="910" y="448">Services réseau</text></a>
+              <a href="#site-distant"><rect x="10" y="350" width="130" height="70" rx="6"/><text x="75" y="381">Site distant</text><text class="sub" x="75" y="402">pare-feu et LAN</text></a>
+            </svg>
+          </div>
+          <div class="explore-info" aria-live="polite">
+            <section id="pf-externe"><h3>Pare-feu externe</h3><p>Le premier filtre face à Internet. Une sonde Snort y analyse le trafic pour repérer les comportements suspects. Il porte aussi le tunnel vers le site distant.</p></section>
+            <section id="relais"><h3>Zone relais</h3><p>Elle héberge un proxy Squid. Lui seul a le droit de sortir vers Internet&nbsp;: les postes doivent passer par lui, et chaque utilisateur s'identifie avec son compte de l'annuaire.</p></section>
+            <section id="pf-intermediaire"><h3>Pare-feu intermédiaire</h3><p>Il sépare ce qui est exposé de ce qui ne doit pas l'être. Un attaquant qui franchit le premier filtre trouve encore deux barrières avant le réseau interne.</p></section>
+            <section id="services-entrants"><h3>Zone exposée</h3><p>Deux serveurs web, isolés dans leur propre zone. S'ils sont compromis, le reste du réseau reste derrière un pare-feu.</p></section>
+            <section id="pf-interne"><h3>Pare-feu interne</h3><p>La dernière barrière avant les postes. Il protège aussi la zone des services internes.</p></section>
+            <section id="services-internes"><h3>Zone interne</h3><p>Elle accueille la base de données, séparée des serveurs web comme des postes utilisateurs.</p></section>
+            <section id="administration"><h3>Administration</h3><p>Un réseau à part, derrière son propre pare-feu. Les trois autres pare-feux se gèrent uniquement depuis ici, par une interface dédiée. On y trouve la supervision Zabbix, la pile ELK et la collecte des journaux.</p></section>
+            <section id="reseau-interne"><h3>Réseau interne</h3><p>Un VLAN par service, reliés par un routeur, avec des adresses distribuées par DHCP. Un serveur de secours prend le relais du DHCP et du DNS si le serveur principal tombe.</p></section>
+            <section id="site-distant"><h3>Site distant</h3><p>Un second site avec son pare-feu et son réseau local. Le tunnel IPsec, chiffré en AES-256, lui donne accès à l'annuaire et aux services web du site principal.</p></section>
+          </div>
+        </div>
+        <p class="note">Schéma redessiné d'après mon plan d'origine et simplifié, sans adressage.</p>
+      </div>
+    </section>
+
+    <section class="soft" id="documents">
+      <div class="wrap section now">
+        <div>
+          <h2>Huit mois de construction</h2>
+          <p>Chaque étape s'appuie sur la précédente. Les comptes rendus sont à lire en PDF.</p>
+        </div>
+        <ol class="log">
+          <li><p class="date">Septembre 2022</p><div><h3>Une première zone isolée</h3><p>Un serveur web accessible de l'extérieur, séparé du réseau interne par un pare-feu.</p>
+        <ul class="docs">
+          <li><a href="assets/docs/besancon-tp-03-dmz.pdf"><span class="cover"><img src="assets/docs/couvertures/besancon-tp-03-dmz.jpg" width="297" height="420" alt="" loading="lazy"></span><span class="about"><b>TP 3, une première zone isolée</b> <small>PDF de 7&nbsp;pages, 682&nbsp;Ko</small> <i>Lire le document</i></span></a></li>
+        </ul>
+          </div></li>
+          <li><p class="date">Octobre 2022</p><div><h3>Les VLAN et les pare-feux en cascade</h3><p>Commutateurs Cisco et HPE, une plage DHCP par VLAN, puis plusieurs niveaux de pare-feux pfSense. Un script Batch crée aussi les comptes, les groupes et les dossiers protégés d'un nouveau service.</p>
+        <ul class="docs">
+          <li><a href="assets/docs/besancon-mission-1-dhcp-vlan.pdf"><span class="cover"><img src="assets/docs/couvertures/besancon-mission-1-dhcp-vlan.jpg" width="297" height="420" alt="" loading="lazy"></span><span class="about"><b>Mission 1, un serveur DHCP par VLAN</b> <small>PDF de 13&nbsp;pages, 2,7&nbsp;Mo</small> <i>Lire le document</i></span></a></li>
+          <li><a href="assets/docs/besancon-tp-04-pare-feux.pdf"><span class="cover"><img src="assets/docs/couvertures/besancon-tp-04-pare-feux.jpg" width="297" height="420" alt="" loading="lazy"></span><span class="about"><b>TP 4, plusieurs niveaux de pare-feux</b> <small>PDF de 10&nbsp;pages, 1,1&nbsp;Mo</small> <i>Lire le document</i></span></a></li>
+        </ul>
+          </div></li>
+          <li><p class="date">Décembre 2022</p><div><h3>Le web et la haute disponibilité</h3><p>Plusieurs sites sur un même serveur Apache, et un serveur de secours pour le DHCP et le DNS.</p>
+        <ul class="docs">
+          <li><a href="assets/docs/besancon-tp-05-sites-web.pdf"><span class="cover"><img src="assets/docs/couvertures/besancon-tp-05-sites-web.jpg" width="297" height="420" alt="" loading="lazy"></span><span class="about"><b>TP 5, plusieurs sites web (inachevé)</b> <small>PDF de 7&nbsp;pages, 586&nbsp;Ko</small> <i>Lire le document</i></span></a></li>
+          <li><a href="assets/docs/besancon-mission-2-haute-disponibilite.pdf"><span class="cover"><img src="assets/docs/couvertures/besancon-mission-2-haute-disponibilite.jpg" width="297" height="420" alt="" loading="lazy"></span><span class="about"><b>Mission 2, un serveur de secours</b> <small>PDF de 17&nbsp;pages, 697&nbsp;Ko</small> <i>Lire le document</i></span></a></li>
+        </ul>
+          </div></li>
+          <li><p class="date">Décembre 2022 à février 2023</p><div><h3>Simuler avant de câbler</h3><p>Avec Cisco Packet Tracer&nbsp;: de la voix sur IP entre VLAN, un trafic prioritaire, des routeurs qui se relaient et une protection contre les faux serveurs DHCP.</p></div></li>
+          <li><p class="date">Janvier 2023</p><div><h3>Se mettre à la place de l'attaquant</h3><p>Simulation en laboratoire d'une interception de connexion SSH, pour comprendre pourquoi il faut vérifier l'identité d'un serveur.</p>
+        <ul class="docs">
+          <li><a href="assets/docs/besancon-tp-07-ssh.pdf"><span class="cover"><img src="assets/docs/couvertures/besancon-tp-07-ssh.jpg" width="297" height="420" alt="" loading="lazy"></span><span class="about"><b>TP 7, interception d'une connexion SSH</b> <small>PDF de 8&nbsp;pages, 603&nbsp;Ko</small> <i>Lire le document</i></span></a></li>
+        </ul>
+          </div></li>
+          <li><p class="date">Février 2023</p><div><h3>Le proxy et la supervision</h3><p>Accès au web filtré et authentifié avec Squid, surveillance des machines avec Zabbix.</p>
+        <ul class="docs">
+          <li><a href="assets/docs/besancon-tp-08-proxy.pdf"><span class="cover"><img src="assets/docs/couvertures/besancon-tp-08-proxy.jpg" width="297" height="420" alt="" loading="lazy"></span><span class="about"><b>TP 8, un proxy avec authentification</b> <small>PDF de 10&nbsp;pages, 1,7&nbsp;Mo</small> <i>Lire le document</i></span></a></li>
+          <li><a href="assets/docs/besancon-tp-09-zabbix.pdf"><span class="cover"><img src="assets/docs/couvertures/besancon-tp-09-zabbix.jpg" width="297" height="420" alt="" loading="lazy"></span><span class="about"><b>TP 9, la supervision avec Zabbix</b> <small>PDF de 12&nbsp;pages, 1,2&nbsp;Mo</small> <i>Lire le document</i></span></a></li>
+        </ul>
+          </div></li>
+          <li><p class="date">Mars 2023</p><div><h3>Détecter et garder des traces</h3><p>Sonde de détection d'intrusion Snort, puis centralisation des journaux avec ELK.</p>
+        <ul class="docs">
+          <li><a href="assets/docs/besancon-tp-10-snort.pdf"><span class="cover"><img src="assets/docs/couvertures/besancon-tp-10-snort.jpg" width="297" height="420" alt="" loading="lazy"></span><span class="about"><b>TP 10, la détection d'intrusion avec Snort</b> <small>PDF de 8&nbsp;pages, 1,5&nbsp;Mo</small> <i>Lire le document</i></span></a></li>
+          <li><a href="assets/docs/besancon-tp-11-elk.pdf"><span class="cover"><img src="assets/docs/couvertures/besancon-tp-11-elk.jpg" width="297" height="420" alt="" loading="lazy"></span><span class="about"><b>TP 11, les journaux avec ELK</b> <small>PDF de 17&nbsp;pages, 3,6&nbsp;Mo</small> <i>Lire le document</i></span></a></li>
+        </ul>
+          </div></li>
+          <li><p class="date">Avril 2023</p><div><h3>Relier un second site</h3><p>Tunnel VPN IPsec entre les deux pare-feux.</p>
+        <ul class="docs">
+          <li><a href="assets/docs/besancon-tp-12-ipsec.pdf"><span class="cover"><img src="assets/docs/couvertures/besancon-tp-12-ipsec.jpg" width="297" height="420" alt="" loading="lazy"></span><span class="about"><b>TP 12, le tunnel VPN IPsec</b> <small>PDF de 10&nbsp;pages, 1,8&nbsp;Mo</small> <i>Lire le document</i></span></a></li>
+        </ul>
+          </div></li>
+          <li><p class="date">Mai 2023</p><div><h3>Présenter mon parcours</h3><p>L'épreuve E4&nbsp;: deux années d'apprentissage chez SOSIM, et ma veille sur les télécommunications.</p>
+        <ul class="docs">
+          <li><a href="assets/docs/bts-epreuve-e4.pdf"><span class="cover"><img src="assets/docs/couvertures/bts-epreuve-e4.jpg" width="420" height="236" alt="" loading="lazy"></span><span class="about"><b>Épreuve E4, mon parcours en entreprise</b> <small>PDF de 15&nbsp;pages, 2,3&nbsp;Mo</small> <i>Lire le document</i></span></a></li>
+          <li><a href="assets/docs/bts-veille-technologique.pdf"><span class="cover"><img src="assets/docs/couvertures/bts-veille-technologique.jpg" width="420" height="236" alt="" loading="lazy"></span><span class="about"><b>Ma méthode de veille technologique</b> <small>PDF de 14&nbsp;pages, 1,3&nbsp;Mo</small> <i>Lire le document</i></span></a></li>
+        </ul>
+          </div></li>
+        </ol>
+      </div>
+    </section>
+
+    <nav class="next" aria-label="Projet suivant">
+      <div class="wrap"><a href="projet-don-du-sang.html">Projet suivant&nbsp;: site pour le don du sang</a></div>
+    </nav>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Benjamin Bruat, Besançon</p>
+      <ul>
+        <li><a href="mailto:benjamin.bruat@live.fr">E-mail</a></li>
+        <li><a href="https://www.linkedin.com/in/benjamin-bruat-48789430a">LinkedIn</a></li>
+        <li><a href="https://github.com/Ben2557">GitHub</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

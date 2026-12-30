@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Passage à la téléphonie IP | Benjamin Bruat</title>
+  <meta name="description" content="Du réseau cuivre à la téléphonie sur IP : comparaison et points à préparer.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Passage à la téléphonie IP | Benjamin Bruat">
+  <meta property="og:description" content="Du réseau cuivre à la téléphonie sur IP : comparaison et points à préparer.">
+  <meta property="og:url" content="https://ben2557.github.io/projet-telephonie.html">
+  <meta property="og:image" content="https://ben2557.github.io/assets/apercu.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Benjamin Bruat, ingénieur systèmes et réseaux, orienté cyberdéfense">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html">Benjamin Bruat</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="onglets">Menu</button>
+      <nav class="tabs" id="onglets" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="experiences.html">Expériences</a>
+        <details class="group">
+          <summary>Projets</summary>
+          <div>
+            <a href="projets.html" aria-current="true">Projets professionnels</a>
+            <a href="projets-personnels.html">Projets personnels</a>
+            <a href="documents.html">Documents</a>
+          </div>
+        </details>
+        <a href="competences.html">Compétences</a>
+        <a href="formations.html">Formations</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Changer de thème">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <header class="page-head">
+      <div class="wrap">
+        <p class="back"><a href="projets.html">Projets professionnels</a></p>
+        <h1>Passage à la téléphonie IP</h1>
+        <p>Le grand chantier de 2027&nbsp;: quitter le réseau téléphonique en cuivre, dont la fermeture est programmée en France. Le projet n'a pas encore commencé.</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Avant et après</h2>
+        <p class="lead">Comparez les deux façons d'acheminer un appel.</p>
+        <div class="explore">
+          <div class="explore-map" tabindex="0" role="region" aria-label="Comparaison de la téléphonie cuivre et IP, défilable horizontalement">
+            <ol class="stages">
+              <li><a href="#cuivre">Réseau cuivre</a></li>
+              <li><a href="#ip">Téléphonie sur IP</a></li>
+            </ol>
+            <svg class="telecom" viewBox="0 0 900 270" aria-hidden="true">
+              <g class="before">
+                <g class="w"><path d="M200 60H370M200 135H370M200 210H370M530 135c18-22 32-22 50 0s32 22 50 0s32-22 50 0"/></g>
+                <g class="static"><rect x="40" y="35" width="160" height="50" rx="6"/><rect x="40" y="110" width="160" height="50" rx="6"/><rect x="40" y="185" width="160" height="50" rx="6"/><rect x="370" y="35" width="160" height="200" rx="6"/><rect x="680" y="105" width="190" height="60" rx="30"/>
+                <text x="120" y="66">Téléphone</text><text x="120" y="141">Téléphone</text><text x="120" y="216">Télécopieur</text><text x="450" y="130">Autocom-</text><text x="450" y="152">mutateur</text><text x="775" y="141">Lignes cuivre</text></g>
+              </g>
+              <g class="after">
+                <g class="w"><path d="M200 60H300V135H370M200 135H370M200 210H300V135"/><path class="t" d="M530 135H680"/></g>
+                <g class="static"><rect x="40" y="35" width="160" height="50" rx="6"/><rect x="40" y="110" width="160" height="50" rx="6"/><rect x="40" y="185" width="160" height="50" rx="6"/><rect x="370" y="95" width="160" height="80" rx="6"/><rect x="680" y="105" width="190" height="60" rx="30"/>
+                <text x="120" y="66">Poste IP</text><text x="120" y="141">Ordinateur</text><text x="120" y="216">Mobile</text><text x="450" y="130">Réseau</text><text x="450" y="152">informatique</text><text x="775" y="141">Service VoIP</text></g>
+              </g>
+            </svg>
+          </div>
+          <div class="explore-info" aria-live="polite">
+            <section id="cuivre"><h3>Réseau cuivre</h3><p>Les téléphones ont leur propre câblage, relié à un autocommutateur qui sort sur des lignes physiques. Ce réseau vit à part du réseau informatique.</p></section>
+            <section id="ip"><h3>Téléphonie sur IP</h3><p>La voix voyage sur le réseau informatique, comme les autres données. On peut appeler depuis un poste IP, un ordinateur ou un mobile, mais le réseau doit être prêt.</p></section>
+          </div>
+        </div>
+        <p class="note">Schéma de principe.</p>
+      </div>
+    </section>
+
+    <section class="soft">
+      <div class="wrap section now">
+        <h2>Ce que le projet devra préparer</h2>
+        <ul class="rows">
+          <li><h3>Les besoins</h3><p>Recenser les usages de chaque site, puis choisir la solution.</p></li>
+          <li><h3>Le réseau</h3><p>Donner la priorité à la voix, lui réserver un VLAN et alimenter les postes par le câble réseau. J'ai déjà simulé de la voix sur IP entre VLAN <a href="projet-bts.html#documents">pendant mon BTS</a>.</p></li>
+          <li><h3>Les numéros</h3><p>Conserver les numéros existants lors du changement.</p></li>
+          <li><h3>Les utilisateurs</h3><p>Les accompagner dans la prise en main des nouveaux outils.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="next" aria-label="Projet suivant">
+      <div class="wrap"><a href="projet-sosim.html">Projet suivant&nbsp;: automatisation et segmentation</a></div>
+    </nav>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Benjamin Bruat, Besançon</p>
+      <ul>
+        <li><a href="mailto:benjamin.bruat@live.fr">E-mail</a></li>
+        <li><a href="https://www.linkedin.com/in/benjamin-bruat-48789430a">LinkedIn</a></li>
+        <li><a href="https://github.com/Ben2557">GitHub</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

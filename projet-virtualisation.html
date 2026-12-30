@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Évolution de la virtualisation | Benjamin Bruat</title>
+  <meta name="description" content="Migration d'un cluster Hyper-V étape par étape : préparer, sauvegarder, basculer et contrôler.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Évolution de la virtualisation | Benjamin Bruat">
+  <meta property="og:description" content="Migration d'un cluster Hyper-V étape par étape : préparer, sauvegarder, basculer et contrôler.">
+  <meta property="og:url" content="https://ben2557.github.io/projet-virtualisation.html">
+  <meta property="og:image" content="https://ben2557.github.io/assets/apercu.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Benjamin Bruat, ingénieur systèmes et réseaux, orienté cyberdéfense">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html">Benjamin Bruat</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="onglets">Menu</button>
+      <nav class="tabs" id="onglets" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="experiences.html">Expériences</a>
+        <details class="group">
+          <summary>Projets</summary>
+          <div>
+            <a href="projets.html" aria-current="true">Projets professionnels</a>
+            <a href="projets-personnels.html">Projets personnels</a>
+            <a href="documents.html">Documents</a>
+          </div>
+        </details>
+        <a href="competences.html">Compétences</a>
+        <a href="formations.html">Formations</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Changer de thème">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <header class="page-head">
+      <div class="wrap">
+        <p class="back"><a href="projets.html">Projets professionnels</a></p>
+        <h1>Évolution de la virtualisation</h1>
+        <p>Migrer le cluster Hyper-V qui héberge les applications de l'entreprise, sans perdre leur continuité.</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>La migration, étape par étape</h2>
+        <p class="lead">Un cluster regroupe plusieurs serveurs qui se relaient pour faire tourner des machines virtuelles. Suivez leur déplacement.</p>
+        <div class="explore">
+          <div class="explore-map" tabindex="0" role="region" aria-label="Migration des machines virtuelles, défilable horizontalement">
+            <ol class="stages">
+              <li><a href="#preparer">1. Préparer</a></li>
+              <li><a href="#sauvegarder">2. Sauvegarder</a></li>
+              <li><a href="#basculer">3. Basculer</a></li>
+              <li><a href="#controler">4. Contrôler</a></li>
+            </ol>
+            <svg class="migration" viewBox="55 0 790 285" aria-hidden="true">
+              <g class="host"><rect x="70" y="16" width="190" height="180" rx="8"/><rect class="new" x="640" y="16" width="190" height="180" rx="8"/><rect class="backup" x="355" y="140" width="190" height="130" rx="8"/></g>
+              <text x="165" y="42">Ancien cluster</text><text x="735" y="42">Nouveau cluster</text><text class="backup" x="450" y="166">Sauvegarde</text>
+              <g class="ghost">
+                <rect x="110" y="58" width="48" height="32" rx="4"/>
+                <rect x="172" y="58" width="48" height="32" rx="4"/>
+                <rect x="110" y="102" width="48" height="32" rx="4"/>
+                <rect x="172" y="102" width="48" height="32" rx="4"/>
+                <rect x="110" y="146" width="48" height="32" rx="4"/>
+                <rect x="172" y="146" width="48" height="32" rx="4"/>
+                <rect x="680" y="58" width="48" height="32" rx="4"/>
+                <rect x="742" y="58" width="48" height="32" rx="4"/>
+                <rect x="680" y="102" width="48" height="32" rx="4"/>
+                <rect x="742" y="102" width="48" height="32" rx="4"/>
+                <rect x="680" y="146" width="48" height="32" rx="4"/>
+                <rect x="742" y="146" width="48" height="32" rx="4"/>
+              </g>
+              <g class="copy">
+                <rect x="375" y="180" width="44" height="30" rx="4"/>
+                <rect x="375" y="222" width="44" height="30" rx="4"/>
+                <rect x="427" y="180" width="44" height="30" rx="4"/>
+                <rect x="427" y="222" width="44" height="30" rx="4"/>
+                <rect x="479" y="180" width="44" height="30" rx="4"/>
+                <rect x="479" y="222" width="44" height="30" rx="4"/>
+              </g>
+              <g class="vm">
+                <rect x="110" y="58" width="48" height="32" rx="4"/>
+                <rect x="172" y="58" width="48" height="32" rx="4"/>
+                <rect x="110" y="102" width="48" height="32" rx="4"/>
+                <rect x="172" y="102" width="48" height="32" rx="4"/>
+                <rect x="110" y="146" width="48" height="32" rx="4"/>
+                <rect x="172" y="146" width="48" height="32" rx="4"/>
+              </g>
+              <path class="check" d="M715 226l16 16l30-34"/>
+            </svg>
+          </div>
+          <div class="explore-info" aria-live="polite">
+            <section id="preparer"><h3>1. Préparer</h3><p>Le nouveau cluster est monté à côté de l'ancien. La migration est d'abord essayée en préproduction, loin des utilisateurs.</p></section>
+            <section id="sauvegarder"><h3>2. Sauvegarder</h3><p>Toutes les machines virtuelles sont sauvegardées avant de toucher à quoi que ce soit. En cas de problème, on peut revenir en arrière.</p></section>
+            <section id="basculer"><h3>3. Basculer</h3><p>Les machines et les rôles passent sur le nouveau cluster, en limitant l'effet sur les applications métier.</p></section>
+            <section id="controler"><h3>4. Contrôler</h3><p>On vérifie que chaque service répond et que la supervision et les sauvegardes suivent, avant de se séparer de l'ancien cluster.</p></section>
+          </div>
+        </div>
+        <p class="note">Schéma de principe&nbsp;: le nombre de machines est fictif.</p>
+      </div>
+    </section>
+
+    <section class="soft">
+      <div class="wrap section now">
+        <h2>Dans les coulisses</h2>
+        <ul class="rows">
+          <li><h3>Pourquoi 2022 et pas 2025</h3><p>Nous visions Windows Server 2025, mais le constructeur de nos serveurs ne le prenait pas encore officiellement en charge pour tous les pilotes. Nous avons donc choisi la version 2022.</p></li>
+          <li><h3>Des machines à convertir</h3><p>Une fois les machines virtuelles sur le nouveau cluster, nous avons mis à niveau leur configuration, de la version 8.0 à la version 10.0. Cette opération est définitive&nbsp;: une machine convertie ne peut plus revenir sur l'ancien cluster.</p></li>
+          <li><h3>Un nouveau domaine</h3><p>J'ai aussi participé au changement du domaine de l'entreprise&nbsp;: comptes, stratégies de groupe, postes et serveurs.</p></li>
+          <li><h3>Le jour où rien ne démarrait</h3><p>Après une migration, plus aucune machine virtuelle ne se lançait. Le lien vers la baie de stockage n'avait pas été remonté. Une fois rétabli, tout est reparti.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="next" aria-label="Projet suivant">
+      <div class="wrap"><a href="projet-windows-11.html">Projet suivant&nbsp;: passage à Windows 11</a></div>
+    </nav>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Benjamin Bruat, Besançon</p>
+      <ul>
+        <li><a href="mailto:benjamin.bruat@live.fr">E-mail</a></li>
+        <li><a href="https://www.linkedin.com/in/benjamin-bruat-48789430a">LinkedIn</a></li>
+        <li><a href="https://github.com/Ben2557">GitHub</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

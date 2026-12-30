@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Passage à Windows 11 | Benjamin Bruat</title>
+  <meta name="description" content="Migration d'environ 150 postes vers Windows 11 chez Bonnet : compatibilité, groupes pilotes, déploiement progressif et dépannage.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Passage à Windows 11 | Benjamin Bruat">
+  <meta property="og:description" content="Migration d'environ 150 postes vers Windows 11 chez Bonnet : compatibilité, groupes pilotes, déploiement progressif et dépannage.">
+  <meta property="og:url" content="https://ben2557.github.io/projet-windows-11.html">
+  <meta property="og:image" content="https://ben2557.github.io/assets/apercu.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Benjamin Bruat, ingénieur systèmes et réseaux, orienté cyberdéfense">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html">Benjamin Bruat</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="onglets">Menu</button>
+      <nav class="tabs" id="onglets" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="experiences.html">Expériences</a>
+        <details class="group">
+          <summary>Projets</summary>
+          <div>
+            <a href="projets.html" aria-current="true">Projets professionnels</a>
+            <a href="projets-personnels.html">Projets personnels</a>
+            <a href="documents.html">Documents</a>
+          </div>
+        </details>
+        <a href="competences.html">Compétences</a>
+        <a href="formations.html">Formations</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Changer de thème">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <header class="page-head">
+      <div class="wrap">
+        <p class="back"><a href="projets.html">Projets professionnels</a></p>
+        <h1>Le passage à Windows 11</h1>
+        <p>Environ 150 postes à faire évoluer chez Bonnet, sans arrêter le travail de ceux qui les utilisent.</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Avancer par vagues</h2>
+        <p class="lead">Un parc entier ne bascule pas en un jour. Suivez sa progression.</p>
+        <div class="explore">
+          <div class="explore-map" tabindex="0" role="region" aria-label="Progression du déploiement, défilable horizontalement">
+            <ol class="stages">
+              <li><a href="#verifier">1. Vérifier</a></li>
+              <li><a href="#essayer">2. Essayer</a></li>
+              <li><a href="#deployer">3. Déployer</a></li>
+              <li><a href="#depanner">4. Dépanner</a></li>
+            </ol>
+            <svg class="parc" viewBox="0 0 560 250" aria-hidden="true">
+              <g class="p1" transform="translate(10 10)"><rect width="84" height="52" rx="5"/><path class="pied" d="M42 52v10M26 62h32"/><path class="ok" d="M30 27l9 9l16-19"/></g>
+              <g class="p2" transform="translate(124 10)"><rect width="84" height="52" rx="5"/><path class="pied" d="M42 52v10M26 62h32"/><path class="ok" d="M30 27l9 9l16-19"/></g>
+              <g class="p2" transform="translate(238 10)"><rect width="84" height="52" rx="5"/><path class="pied" d="M42 52v10M26 62h32"/><path class="ok" d="M30 27l9 9l16-19"/></g>
+              <g class="p2" transform="translate(352 10)"><rect width="84" height="52" rx="5"/><path class="pied" d="M42 52v10M26 62h32"/><path class="ok" d="M30 27l9 9l16-19"/></g>
+              <g class="p3" transform="translate(466 10)"><rect width="84" height="52" rx="5"/><path class="pied" d="M42 52v10M26 62h32"/><path class="ok" d="M30 27l9 9l16-19"/></g>
+              <g class="p2" transform="translate(10 92)"><rect width="84" height="52" rx="5"/><path class="pied" d="M42 52v10M26 62h32"/><path class="ok" d="M30 27l9 9l16-19"/></g>
+              <g class="p1" transform="translate(124 92)"><rect width="84" height="52" rx="5"/><path class="pied" d="M42 52v10M26 62h32"/><path class="ok" d="M30 27l9 9l16-19"/></g>
+              <g class="p2" transform="translate(238 92)"><rect width="84" height="52" rx="5"/><path class="pied" d="M42 52v10M26 62h32"/><path class="ok" d="M30 27l9 9l16-19"/></g>
+              <g class="p3" transform="translate(352 92)"><rect width="84" height="52" rx="5"/><path class="pied" d="M42 52v10M26 62h32"/><path class="ok" d="M30 27l9 9l16-19"/></g>
+              <g class="p2" transform="translate(466 92)"><rect width="84" height="52" rx="5"/><path class="pied" d="M42 52v10M26 62h32"/><path class="ok" d="M30 27l9 9l16-19"/></g>
+              <g class="p2" transform="translate(10 174)"><rect width="84" height="52" rx="5"/><path class="pied" d="M42 52v10M26 62h32"/><path class="ok" d="M30 27l9 9l16-19"/></g>
+              <g class="p2" transform="translate(124 174)"><rect width="84" height="52" rx="5"/><path class="pied" d="M42 52v10M26 62h32"/><path class="ok" d="M30 27l9 9l16-19"/></g>
+              <g class="p3" transform="translate(238 174)"><rect width="84" height="52" rx="5"/><path class="pied" d="M42 52v10M26 62h32"/><path class="ok" d="M30 27l9 9l16-19"/></g>
+              <g class="p2" transform="translate(352 174)"><rect width="84" height="52" rx="5"/><path class="pied" d="M42 52v10M26 62h32"/><path class="ok" d="M30 27l9 9l16-19"/></g>
+              <g class="p2" transform="translate(466 174)"><rect width="84" height="52" rx="5"/><path class="pied" d="M42 52v10M26 62h32"/><path class="ok" d="M30 27l9 9l16-19"/></g>
+            </svg>
+          </div>
+          <div class="explore-info" aria-live="polite">
+            <section id="verifier"><h3>1. Vérifier</h3><p>Windows 11 exige un matériel récent. Chaque poste est contrôlé à distance, ainsi que les logiciels qui pourraient ne plus fonctionner.</p></section>
+            <section id="essayer"><h3>2. Essayer</h3><p>Dans chaque service, quelques postes pilotes passent en premier. Leurs retours servent à corriger ce qui gêne avant d'aller plus loin.</p></section>
+            <section id="deployer"><h3>3. Déployer</h3><p>La mise à niveau s'étend peu à peu depuis un outil central. Les redémarrages tiennent compte des contraintes de chacun.</p></section>
+            <section id="depanner"><h3>4. Dépanner</h3><p>Les postes en échec sont repris un par un, à partir de leurs journaux.</p></section>
+          </div>
+        </div>
+        <p class="note">Un écran représente environ dix postes. La répartition entre les vagues est illustrative.</p>
+      </div>
+    </section>
+
+    <section class="soft">
+      <div class="wrap section now">
+        <h2>Le fantôme de l'ancien domaine</h2>
+        <ul class="rows">
+          <li><h3>Le symptôme</h3><p>Sur certains postes, la mise à niveau échouait sans explication claire.</p></li>
+          <li><h3>La cause</h3><p>Les journaux m'ont mené à des profils d'utilisateurs en double, hérités de l'ancien domaine de l'entreprise.</p></li>
+          <li><h3>Le remède</h3><p>J'ai nettoyé ces profils avec PowerShell, puis écrit un script pour relancer la mise à niveau.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="next" aria-label="Projet suivant">
+      <div class="wrap"><a href="projet-hebergement.html">Projet suivant&nbsp;: hébergement web</a></div>
+    </nav>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Benjamin Bruat, Besançon</p>
+      <ul>
+        <li><a href="mailto:benjamin.bruat@live.fr">E-mail</a></li>
+        <li><a href="https://www.linkedin.com/in/benjamin-bruat-48789430a">LinkedIn</a></li>
+        <li><a href="https://github.com/Ben2557">GitHub</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

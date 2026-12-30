@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mes travaux de licence | Benjamin Bruat</title>
+  <meta name="description" content="Travaux pratiques de licence professionnelle : sécurité périmétrique, Terraform, Active Directory, routage et VPN.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Mes travaux de licence | Benjamin Bruat">
+  <meta property="og:description" content="Travaux pratiques de licence professionnelle : sécurité périmétrique, Terraform, Active Directory, routage et VPN.">
+  <meta property="og:url" content="https://ben2557.github.io/projet-licence.html">
+  <meta property="og:image" content="https://ben2557.github.io/assets/apercu.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Benjamin Bruat, ingénieur systèmes et réseaux, orienté cyberdéfense">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html">Benjamin Bruat</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="onglets">Menu</button>
+      <nav class="tabs" id="onglets" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="experiences.html">Expériences</a>
+        <details class="group">
+          <summary>Projets</summary>
+          <div>
+            <a href="projets.html" aria-current="true">Projets professionnels</a>
+            <a href="projets-personnels.html">Projets personnels</a>
+            <a href="documents.html">Documents</a>
+          </div>
+        </details>
+        <a href="competences.html">Compétences</a>
+        <a href="formations.html">Formations</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Changer de thème">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <header class="page-head">
+      <div class="wrap">
+        <p class="back"><a href="projets.html#etudes">Projets d'études</a></p>
+        <h1>Mes travaux de licence</h1>
+        <p>Attaquer pour mieux défendre, migrer un annuaire, déployer avec du code&nbsp;: les travaux pratiques de ma licence professionnelle à Auxerre, en 2024.</p>
+        <div class="actions"><a class="button" href="documents.html#licence">Voir les 8 documents de licence</a></div>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Tester mon propre pare-feu</h2>
+        <p class="lead">En laboratoire, j'ai monté un petit réseau protégé, puis j'ai pris la place de l'attaquant. Suivez les étapes.</p>
+        <div class="explore">
+          <div class="explore-map" tabindex="0" role="region" aria-label="Schéma du laboratoire, défilable horizontalement">
+            <ol class="stages">
+              <li><a href="#scanner">1. Scanner</a></li>
+              <li><a href="#constater">2. Constater</a></li>
+              <li><a href="#corriger">3. Corriger</a></li>
+              <li><a href="#detecter">4. Détecter</a></li>
+            </ol>
+            <svg class="wide lab" viewBox="0 0 1000 300" aria-label="Schéma du laboratoire">
+              <g class="w"><path class="scan" d="M190 150H350"/><path d="M530 150H700M615 150V245H700"/><path class="admin" d="M530 150H615V55H700"/></g>
+              <g class="static"><rect x="700" y="115" width="230" height="70" rx="6"/><text x="815" y="156">Serveur web</text><rect x="700" y="210" width="230" height="70" rx="6"/><text x="815" y="251">Poste Windows</text></g>
+              <a href="#scanner"><rect x="30" y="105" width="160" height="90" rx="6"/><text x="110" y="146">Attaquant</text><text class="sub" x="110" y="167">Nmap</text></a>
+              <a href="#detecter"><rect x="350" y="105" width="180" height="90" rx="6"/><text x="440" y="146">Pare-feu pfSense</text><text class="sub" x="440" y="167">Snort et Suricata</text></a>
+              <a href="#constater"><rect x="700" y="20" width="230" height="70" rx="6"/><text x="815" y="51">Page de réglage</text><text class="sub" x="815" y="72">du pare-feu</text></a>
+              <path class="cross" d="M632 33l44 44M676 33l-44 44"/>
+            </svg>
+          </div>
+          <div class="explore-info" aria-live="polite">
+            <section id="scanner"><h3>1. Scanner</h3><p>Avec Nmap, je liste depuis l'extérieur les portes ouvertes sur mon pare-feu, comme le ferait un attaquant.</p></section>
+            <section id="constater"><h3>2. Constater</h3><p>La page de réglage du pare-feu répondait depuis l'extérieur. Une redirection créée pour un essai était aussi restée ouverte.</p></section>
+            <section id="corriger"><h3>3. Corriger</h3><p>J'ai fermé l'accès extérieur à cette page. La redirection n'avait plus lieu d'être&nbsp;: un proxy inversé protège déjà le serveur web.</p></section>
+            <section id="detecter"><h3>4. Détecter</h3><p>La sonde Snort ne signalait pas un scan simple avec ses règles gratuites. Un scan plus poussé a fini par déclencher des alertes, que j'ai analysées pour ajuster les règles.</p></section>
+          </div>
+        </div>
+        <p class="note">Laboratoire virtuel monté sur mon ordinateur, en juin 2024.</p>
+        <ul class="docs">
+          <li><a href="assets/docs/licence-securite-perimetrique.pdf"><span class="cover"><img src="assets/docs/couvertures/licence-securite-perimetrique.jpg" width="297" height="420" alt="" loading="lazy"></span><span class="about"><b>Sécurisation périmétrique</b> <small>PDF de 32&nbsp;pages, 7,4&nbsp;Mo</small> <i>Lire le document</i></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="soft">
+      <div class="wrap section">
+        <h2>Couper un câble, garder le réseau</h2>
+        <p class="lead">Sept routeurs relient deux réseaux par plusieurs chemins. Coupez deux liaisons et regardez le trafic s'adapter.</p>
+        <div class="explore">
+          <div class="explore-map" tabindex="0" role="region" aria-label="Schéma des sept routeurs, défilable horizontalement">
+            <ol class="stages">
+              <li><a href="#branche">Tout est branché</a></li>
+              <li><a href="#coupure">Couper deux liaisons</a></li>
+            </ol>
+            <svg class="wide routes" viewBox="0 0 1110 330" aria-hidden="true">
+              <g class="w">
+                <path d="M75 255H210L330 175L450 65H670L790 175L900 255H1040M330 175L550 285L790 175M450 65L550 285L670 65"/>
+                <path class="r1" d="M75 255H210L330 175L550 285L790 175L900 255H1040"/>
+                <path class="r2" d="M75 255H210L330 175L450 65L550 285L790 175L900 255H1040"/>
+              </g>
+              <g class="static"><rect x="10" y="230" width="130" height="50" rx="25"/><text x="75" y="261">Réseau A</text><rect x="170" y="230" width="80" height="50" rx="6"/><text x="210" y="261">R1</text><rect x="290" y="150" width="80" height="50" rx="6"/><text x="330" y="181">R2</text><rect x="410" y="40" width="80" height="50" rx="6"/><text x="450" y="71">R3</text><rect x="510" y="260" width="80" height="50" rx="6"/><text x="550" y="291">R4</text><rect x="630" y="40" width="80" height="50" rx="6"/><text x="670" y="71">R5</text><rect x="750" y="150" width="80" height="50" rx="6"/><text x="790" y="181">R6</text><rect x="860" y="230" width="80" height="50" rx="6"/><text x="900" y="261">R7</text><rect x="975" y="230" width="130" height="50" rx="25"/><text x="1040" y="261">Réseau B</text></g>
+              <path class="coupe" data-for="coupure" d="M425 215l30 30M455 215l-30 30M545 50l30 30M575 50l-30 30"/>
+            </svg>
+          </div>
+          <div class="explore-info" aria-live="polite">
+            <section id="branche"><h3>Tout est branché</h3><p>Avec le protocole RIP, les routeurs s'échangent les chemins qu'ils connaissent. Ils retiennent le chemin qui traverse le moins de routeurs, ici par R2, R4 et R6.</p></section>
+            <section id="coupure"><h3>Deux liaisons coupées</h3><p>Le chemin direct entre R2 et R4 a disparu. Les routeurs s'en aperçoivent et font passer le trafic par R3, sans intervention.</p></section>
+          </div>
+        </div>
+        <p class="note">Simulation réalisée dans Cisco Packet Tracer en juin 2024. Schéma redessiné, sans adressage.</p>
+        <ul class="docs">
+          <li><a href="assets/docs/licence-routage.pdf"><span class="cover"><img src="assets/docs/couvertures/licence-routage.jpg" width="297" height="420" alt="" loading="lazy"></span><span class="about"><b>Interconnexion par sept routeurs</b> <small>PDF de 10&nbsp;pages, 465&nbsp;Ko</small> <i>Lire le document</i></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Des commutateurs qui se secourent</h2>
+        <p class="lead">Deux réseaux montés dans Cisco Packet Tracer, en janvier 2024. Si une liaison tombe au cœur du réseau, une autre peut prendre le relais.</p>
+        <ul class="labs">
+          <li><a href="assets/cisco-vtp.jpg"><img src="assets/cisco-vtp.jpg" width="1550" height="715" alt="Trois commutateurs reliés en triangle par des liaisons doublées, un routeur, un serveur, deux bornes Wi-Fi et des postes répartis dans des VLAN" loading="lazy"></a><h3>Un triangle de liaisons doublées</h3><p>Un exercice de Cisco&nbsp;: trois commutateurs partagent leurs VLAN, et un routeur les fait communiquer. S'y ajoutent deux bornes Wi-Fi et un réseau d'administration.</p></li>
+          <li><a href="assets/cisco-boucles.jpg"><img src="assets/cisco-boucles.jpg" width="1500" height="791" alt="Six commutateurs, dont quatre reliés en boucle, avec un routeur, deux serveurs, trois postes fixes et trois portables" loading="lazy"></a><h3>Des adresses pour 36&nbsp;800 machines</h3><p>Une même plage découpée au plus juste&nbsp;: 14&nbsp;000 postes fixes, 22&nbsp;000 portables et 800 serveurs, chacun dans son VLAN.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="soft">
+      <div class="wrap section now">
+        <div>
+          <h2>Les autres travaux</h2>
+          <p>Mon projet d'entreprise et mon mémoire portaient sur <a href="projet-sosim.html">le réseau de SOSIM</a>.</p>
+        </div>
+        <ol class="log">
+          <li><p class="date">Janvier 2024</p><div><h3>Partager un espace de stockage</h3><p>Un serveur TrueNAS qui fournit des disques aux hôtes vSphere par le réseau, en iSCSI.</p>
+        <ul class="docs">
+          <li><a href="assets/docs/licence-vsphere-truenas.pdf"><span class="cover"><img src="assets/docs/couvertures/licence-vsphere-truenas.jpg" width="297" height="420" alt="" loading="lazy"></span><span class="about"><b>Stockage partagé avec vSphere et TrueNAS</b> <small>PDF de 6&nbsp;pages, 391&nbsp;Ko</small> <i>Lire le document</i></span></a></li>
+        </ul>
+          </div></li>
+          <li><p class="date">Mars 2024</p><div><h3>Déployer un serveur avec du code</h3><p>Une machine virtuelle décrite dans des fichiers Terraform, puis créée sur vSphere à partir d'un modèle. L'adresse fixe bloquait avec Debian&nbsp;: je suis reparti d'un modèle Windows Server.</p>
+        <ul class="docs">
+          <li><a href="assets/docs/licence-terraform.pdf"><span class="cover"><img src="assets/docs/couvertures/licence-terraform.jpg" width="297" height="420" alt="" loading="lazy"></span><span class="about"><b>Déploiement avec Terraform</b> <small>PDF de 11&nbsp;pages, 2,4&nbsp;Mo</small> <i>Lire le document</i></span></a></li>
+        </ul>
+          </div></li>
+          <li><p class="date">Avril 2024</p><div><h3>Repenser un réseau local</h3><p>À quatre, nous avons découpé un réseau en zones derrière pfSense, avec un serveur de fichiers, une DMZ et un plan de sauvegarde.</p>
+        <ul class="docs">
+          <li><a href="assets/docs/licence-technologie-reseaux-locaux.pdf"><span class="cover"><img src="assets/docs/couvertures/licence-technologie-reseaux-locaux.jpg" width="420" height="236" alt="" loading="lazy"></span><span class="about"><b>Segmenter un réseau local, en équipe</b> <small>PDF de 14&nbsp;pages, 1,1&nbsp;Mo</small> <i>Lire le document</i></span></a></li>
+        </ul>
+          </div></li>
+          <li><p class="date">Mai 2024</p><div><h3>Migrer un annuaire Active Directory</h3><p>Passage de Windows Server 2012&nbsp;R2 à 2019, avec le transfert des rôles d'un serveur à l'autre. Travail à quatre.</p>
+        <ul class="docs">
+          <li><a href="assets/docs/licence-active-directory.pdf"><span class="cover"><img src="assets/docs/couvertures/licence-active-directory.jpg" width="297" height="420" alt="" loading="lazy"></span><span class="about"><b>Migration Active Directory, en équipe</b> <small>PDF de 18&nbsp;pages, 3,7&nbsp;Mo</small> <i>Lire le document</i></span></a></li>
+        </ul>
+          </div></li>
+          <li><p class="date">Mai 2024</p><div><h3>Conseiller une entreprise fictive</h3><p>À trois, nous avons joué le prestataire d'une PME de trente salariés&nbsp;: cloisonner le réseau, protéger la messagerie et les sauvegardes, puis se préparer à la directive européenne NIS2.</p>
+        <ul class="docs">
+          <li><a href="assets/docs/licence-securisation-nis2.pdf"><span class="cover"><img src="assets/docs/couvertures/licence-securisation-nis2.jpg" width="420" height="236" alt="" loading="lazy"></span><span class="about"><b>Sécuriser une PME et préparer NIS2, en équipe</b> <small>PDF de 26&nbsp;pages, 1,8&nbsp;Mo</small> <i>Lire le document</i></span></a></li>
+        </ul>
+          </div></li>
+          <li><p class="date">Juin 2024</p><div><h3>Monter deux types de VPN</h3><p>Un tunnel IPsec entre mon réseau et celui d'un camarade, puis un accès individuel avec OpenVPN.</p>
+        <ul class="docs">
+          <li><a href="assets/docs/licence-vpn.pdf"><span class="cover"><img src="assets/docs/couvertures/licence-vpn.jpg" width="297" height="420" alt="" loading="lazy"></span><span class="about"><b>VPN IPsec et OpenVPN, en binôme</b> <small>PDF de 27&nbsp;pages, 5,3&nbsp;Mo</small> <i>Lire le document</i></span></a></li>
+        </ul>
+          </div></li>
+        </ol>
+      </div>
+    </section>
+
+    <nav class="next" aria-label="Projet suivant">
+      <div class="wrap"><a href="projet-bts.html">Projet suivant&nbsp;: infrastructure segmentée sur deux sites</a></div>
+    </nav>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Benjamin Bruat, Besançon</p>
+      <ul>
+        <li><a href="mailto:benjamin.bruat@live.fr">E-mail</a></li>
+        <li><a href="https://www.linkedin.com/in/benjamin-bruat-48789430a">LinkedIn</a></li>
+        <li><a href="https://github.com/Ben2557">GitHub</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

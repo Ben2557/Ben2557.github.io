@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Un réseau cloisonné et surveillé | Benjamin Bruat</title>
+  <meta name="description" content="Segmentation du réseau et supervision des commutateurs chez Bonnet : observer, autoriser, cloisonner, surveiller.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Un réseau cloisonné et surveillé | Benjamin Bruat">
+  <meta property="og:description" content="Segmentation du réseau et supervision des commutateurs chez Bonnet : observer, autoriser, cloisonner, surveiller.">
+  <meta property="og:url" content="https://ben2557.github.io/projet-reseau.html">
+  <meta property="og:image" content="https://ben2557.github.io/assets/apercu.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Benjamin Bruat, ingénieur systèmes et réseaux, orienté cyberdéfense">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html">Benjamin Bruat</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="onglets">Menu</button>
+      <nav class="tabs" id="onglets" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="experiences.html">Expériences</a>
+        <details class="group">
+          <summary>Projets</summary>
+          <div>
+            <a href="projets.html" aria-current="true">Projets professionnels</a>
+            <a href="projets-personnels.html">Projets personnels</a>
+            <a href="documents.html">Documents</a>
+          </div>
+        </details>
+        <a href="competences.html">Compétences</a>
+        <a href="formations.html">Formations</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Changer de thème">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <header class="page-head">
+      <div class="wrap">
+        <p class="back"><a href="projets.html">Projets professionnels</a></p>
+        <h1>Un réseau cloisonné et surveillé</h1>
+        <p>Séparer les usages pour qu'un problème reste local, puis garder un œil sur les équipements qui relient tout le monde.</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Fermer sans bloquer</h2>
+        <p class="lead">Cloisonner trop vite, c'est risquer d'arrêter un service. On regarde d'abord ce qui circule.</p>
+        <div class="explore">
+          <div class="explore-map" tabindex="0" role="region" aria-label="Schéma des zones du réseau, défilable horizontalement">
+            <ol class="stages">
+              <li><a href="#observer">1. Observer</a></li>
+              <li><a href="#autoriser">2. Autoriser</a></li>
+              <li><a href="#cloisonner">3. Cloisonner</a></li>
+              <li><a href="#surveiller">4. Surveiller</a></li>
+            </ol>
+            <svg class="wide zones" viewBox="0 0 1000 300" aria-hidden="true">
+              <g class="w"><path class="utile" d="M220 52H310V150M220 150H400M580 150H670V92H760"/><path class="inutile" d="M220 248H310V152"/><path class="veille" d="M670 150V208H760"/></g>
+              <g class="static"><rect x="20" y="20" width="200" height="64" rx="6"/><rect x="20" y="118" width="200" height="64" rx="6"/><rect x="20" y="216" width="200" height="64" rx="6"/><rect x="400" y="110" width="180" height="80" rx="6"/><rect x="760" y="60" width="220" height="64" rx="6"/><rect class="tour" x="760" y="176" width="220" height="64" rx="6"/>
+                <text x="120" y="58">Bureaux</text><text x="120" y="156">Production</text><text x="120" y="254">Wi-Fi invité</text><text x="490" y="156">Pare-feu</text><text x="870" y="98">Serveurs</text><text x="870" y="214">Supervision</text></g>
+              <path class="stop" data-for="cloisonner" d="M250 233l30 30M280 233l-30 30"/>
+              <g class="voyants" data-for="surveiller"><circle cx="220" cy="20" r="9"/><circle cx="220" cy="118" r="9"/><circle cx="220" cy="216" r="9"/><circle cx="580" cy="110" r="9"/><circle cx="980" cy="60" r="9"/></g>
+            </svg>
+          </div>
+          <div class="explore-info" aria-live="polite">
+            <section id="observer"><h3>1. Observer</h3><p>Le pare-feu enregistre les échanges entre les zones, sans rien bloquer. On découvre alors qui parle à qui, et pourquoi.</p></section>
+            <section id="autoriser"><h3>2. Autoriser</h3><p>Chaque échange utile reçoit sa règle, limitée au strict nécessaire.</p></section>
+            <section id="cloisonner"><h3>3. Cloisonner</h3><p>Le reste est fermé. Les oublis se révèlent à ce moment-là&nbsp;: il faut les traiter vite, sans rouvrir en grand.</p></section>
+            <section id="surveiller"><h3>4. Surveiller</h3><p>Les commutateurs, qui relient les machines entre elles, signalent une panne, une surchauffe ou une liaison saturée.</p></section>
+          </div>
+        </div>
+        <p class="note">Schéma de principe&nbsp;: les zones réelles ne sont pas représentées.</p>
+      </div>
+    </section>
+
+    <section class="soft">
+      <div class="wrap section now">
+        <h2>Ma contribution</h2>
+        <ul class="rows">
+          <li><h3>Les zones</h3><p>J'ai aidé à les définir, à dresser la liste des échanges attendus et à régler les commutateurs et le pare-feu.</p></li>
+          <li><h3>Les alertes</h3><p>J'ai mis les commutateurs sous supervision, par un protocole sécurisé, avec des seuils d'avertissement et d'urgence.</p></li>
+          <li><h3>Le plan du réseau</h3><p>J'ai tenu à jour le schéma de l'infrastructure et l'inventaire des équipements, utiles à toute l'équipe.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="next" aria-label="Projet suivant">
+      <div class="wrap"><a href="projet-telephonie.html">Projet suivant&nbsp;: passage à la téléphonie IP</a></div>
+    </nav>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Benjamin Bruat, Besançon</p>
+      <ul>
+        <li><a href="mailto:benjamin.bruat@live.fr">E-mail</a></li>
+        <li><a href="https://www.linkedin.com/in/benjamin-bruat-48789430a">LinkedIn</a></li>
+        <li><a href="https://github.com/Ben2557">GitHub</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

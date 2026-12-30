@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Les services numériques d'un club de tennis | Benjamin Bruat</title>
+  <meta name="description" content="Projet de BTS : web, collaboration, fichiers, assistance et supervision pour un club de tennis, virtualisés sous Proxmox.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Les services numériques d'un club de tennis | Benjamin Bruat">
+  <meta property="og:description" content="Projet de BTS : web, collaboration, fichiers, assistance et supervision pour un club de tennis, virtualisés sous Proxmox.">
+  <meta property="og:url" content="https://ben2557.github.io/projet-tennis.html">
+  <meta property="og:image" content="https://ben2557.github.io/assets/apercu.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Benjamin Bruat, ingénieur systèmes et réseaux, orienté cyberdéfense">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html">Benjamin Bruat</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="onglets">Menu</button>
+      <nav class="tabs" id="onglets" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="experiences.html">Expériences</a>
+        <details class="group">
+          <summary>Projets</summary>
+          <div>
+            <a href="projets.html" aria-current="true">Projets professionnels</a>
+            <a href="projets-personnels.html">Projets personnels</a>
+            <a href="documents.html">Documents</a>
+          </div>
+        </details>
+        <a href="competences.html">Compétences</a>
+        <a href="formations.html">Formations</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Changer de thème">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <header class="page-head">
+      <div class="wrap">
+        <p class="back"><a href="projets.html#etudes">Projets d'études</a></p>
+        <h1>Les services numériques d'un club de tennis</h1>
+        <p>Une infrastructure complète pour le Tavaux Saint-Aubin Tennis Grand Dole. Un PPE (projet personnalisé encadré) mené à quatre pendant mon BTS à Dole, de fin 2021 à janvier 2022.</p>
+        <div class="actions"><a class="button" href="#documents">Lire le cahier des charges</a></div>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Un serveur, huit services</h2>
+        <p class="lead">Tout tient sur une seule machine physique, découpée en serveurs virtuels avec Proxmox, comme un petit cloud privé (IaaS). Choisissez un service.</p>
+        <div class="explore">
+          <div class="explore-map" tabindex="0" role="region" aria-label="Schéma des services, défilable horizontalement">
+            <svg class="wide" viewBox="0 0 1000 420" aria-label="Schéma des services">
+              <g class="zone"><rect x="350" y="10" width="640" height="265" rx="10"/><text x="372" y="40">DMZ</text></g>
+              <g class="w"><path d="M120 145H170M300 145H350M235 180V345H590"/></g>
+              <g class="static"><rect x="20" y="120" width="100" height="50" rx="25"/><text x="70" y="150">Internet</text></g>
+              <a href="#parefeu"><rect x="170" y="110" width="130" height="70" rx="6"/><text x="235" y="141">Pare-feu</text><text class="sub" x="235" y="162">pfSense</text></a>
+              <a href="#web"><rect x="372" y="60" width="138" height="80" rx="6"/><text x="441" y="96">Site web</text><text class="sub" x="441" y="117">Apache</text></a>
+              <a href="#collaboratif"><rect x="526" y="60" width="138" height="80" rx="6"/><text x="595" y="96">Collaboration</text><text class="sub" x="595" y="117">Agora-Project</text></a>
+              <a href="#cloud"><rect x="680" y="60" width="138" height="80" rx="6"/><text x="749" y="96">Fichiers</text><text class="sub" x="749" y="117">Nextcloud</text></a>
+              <a href="#support"><rect x="834" y="60" width="138" height="80" rx="6"/><text x="903" y="96">Assistance</text><text class="sub" x="903" y="117">GLPI</text></a>
+              <a href="#git"><rect x="449" y="165" width="138" height="80" rx="6"/><text x="518" y="201">Code source</text><text class="sub" x="518" y="222">Git</text></a>
+              <a href="#ftp"><rect x="603" y="165" width="138" height="80" rx="6"/><text x="672" y="201">Transfert</text><text class="sub" x="672" y="222">FTP</text></a>
+              <a href="#supervision"><rect x="757" y="165" width="138" height="80" rx="6"/><text x="826" y="201">Supervision</text><text class="sub" x="826" y="222">Checkmk</text></a>
+              <a href="#windows"><rect x="590" y="305" width="160" height="80" rx="6"/><text x="670" y="341">Serveur</text><text class="sub" x="670" y="362">Windows</text></a>
+            </svg>
+          </div>
+          <div class="explore-info" aria-live="polite">
+            <section id="web"><h3>Site web</h3><p>Un serveur Apache avec sa base de données MariaDB, pour présenter le club en ligne.</p></section>
+            <section id="parefeu"><h3>Pare-feu</h3><p>Un pfSense joue le rôle de routeur et contrôle les échanges entre Internet et les serveurs.</p></section>
+            <section id="collaboratif"><h3>Collaboration</h3><p>Une plateforme commune pour organiser le travail à plusieurs, installée avec Agora-Project.</p></section>
+            <section id="cloud"><h3>Fichiers</h3><p>Nextcloud permet de stocker et de partager des documents sur ses propres serveurs, sans dépendre d'un service extérieur.</p></section>
+            <section id="support"><h3>Assistance</h3><p>GLPI centralise les demandes d'aide et permet de suivre leur résolution.</p></section>
+            <section id="git"><h3>Code source</h3><p>Un dépôt Git garde l'historique du code et permet d'y travailler à plusieurs.</p></section>
+            <section id="ftp"><h3>Transfert</h3><p>Un serveur FTP sert à déposer et à récupérer des fichiers.</p></section>
+            <section id="supervision"><h3>Supervision</h3><p>Checkmk surveille l'état des serveurs et rassemble les alertes dans un tableau de bord.</p></section>
+            <section id="windows"><h3>Serveur Windows</h3><p>Le seul serveur Windows de l'ensemble&nbsp;: tous les autres fonctionnent sous Debian. Il est placé hors de la DMZ.</p></section>
+          </div>
+        </div>
+        <p class="note">Schéma redessiné d'après notre plan d'origine et simplifié, sans adressage.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap now">
+        <h2>Ma part du travail</h2>
+        <ul class="rows">
+          <li><h3>Le site et ses données</h3><p>J'ai installé le serveur web Apache et le serveur de base de données.</p></li>
+          <li><h3>Le pare-feu</h3><p>J'ai configuré pfSense, qui sert aussi de routeur entre les réseaux.</p></li>
+          <li><h3>Les fichiers</h3><p>J'ai participé à la mise en place de Nextcloud, que j'ai ensuite repris seul pour le <a href="projet-don-du-sang.html">projet suivant</a>.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="soft" id="documents">
+      <div class="wrap section now">
+        <div>
+          <h2>Les documents</h2>
+          <p>Le cahier des charges de l'équipe, en PDF.</p>
+        </div>
+        <ul class="docs">
+          <li><a href="assets/docs/dole-ppe-3-cahier-des-charges.pdf"><span class="cover"><img src="assets/docs/couvertures/dole-ppe-3-cahier-des-charges.jpg" width="297" height="420" alt="" loading="lazy"></span><span class="about"><b>Cahier des charges</b> <small>PDF de 3&nbsp;pages, 145&nbsp;Ko</small> <i>Lire le document</i></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+
+    <nav class="next" aria-label="Projet suivant">
+      <div class="wrap"><a href="projet-tube-mobile.html">Projet suivant&nbsp;: le tube mobile</a></div>
+    </nav>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Benjamin Bruat, Besançon</p>
+      <ul>
+        <li><a href="mailto:benjamin.bruat@live.fr">E-mail</a></li>
+        <li><a href="https://www.linkedin.com/in/benjamin-bruat-48789430a">LinkedIn</a></li>
+        <li><a href="https://github.com/Ben2557">GitHub</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
