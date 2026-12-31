@@ -278,6 +278,22 @@ a:hover { text-decoration-thickness: 2px; }
 .telecom .after, [data-step="ip"] .telecom .before { display: none; }
 [data-step="ip"] .telecom .after { display: inline; }
 
+/* Réplication : la machine active change de serveur, puis la copie repart dans l'autre sens */
+.explore-map svg.relais { min-width: 0; max-width: 42rem; margin-inline: auto; }
+.explore-map .relais text { font-size: 19px; }
+.relais .vm rect { fill: var(--strong); stroke: var(--strong); }
+.explore-map .relais .actif { fill: var(--straw); }
+.relais .copie, .relais .arret, .relais .retour, .relais .coupe { display: none; }
+.explore-map .relais .w path { stroke: var(--signal); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.relais .coupe { fill: none; stroke: var(--signal); stroke-width: 6; stroke-linecap: round; }
+:is([data-step="copier"], [data-step="suivre"]) .relais .droite rect, [data-step="inverser"] .relais .gauche rect { fill: none; stroke: var(--field-line); stroke-dasharray: 6 6; }
+[data-step="basculer"] .relais .gauche rect { fill: none; stroke: var(--field-line); }
+:is([data-step="copier"], [data-step="suivre"]) .relais .droite .actif, :is([data-step="basculer"], [data-step="inverser"]) .relais .gauche .actif { display: none; }
+:is([data-step="copier"], [data-step="suivre"]) .relais .droite .copie, [data-step="inverser"] .relais .gauche .copie { display: inline; }
+[data-step="suivre"] .explore-map .relais .aller path:not(.h) { stroke-dasharray: 2 12; }
+:is([data-step="basculer"], [data-step="inverser"]) .relais .aller { display: none; }
+[data-step="basculer"] .relais :is(.arret, .coupe), [data-step="inverser"] .relais .retour { display: inline; }
+
 /* Pied de page */
 .foot { border-top: 1px solid var(--rule); }
 .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; padding-block: 2rem; }
@@ -307,6 +323,7 @@ a:hover { text-decoration-thickness: 2px; }
   .log li { grid-template-columns: minmax(0, 1fr); }
   .explore-map svg.migration { min-width: 0; }
   .explore-map .migration text { font-size: 24px; }
+  .explore-map .relais text { font-size: 32px; }
   .map { aspect-ratio: 1 / 1.15; }
   .map a { padding: 0.6rem 0.7rem; font-size: 1rem; }
   .map .n2 { gap: 0.35rem; padding: 0.45rem; }

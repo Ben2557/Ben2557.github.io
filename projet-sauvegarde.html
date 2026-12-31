@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sauvegarde et reprise d'activité | Benjamin Bruat</title>
+  <meta name="description" content="Garder une copie de ce qui compte et savoir redémarrer vite : réplication de l'ERP, serveur de secours et sauvegardes rapatriées par un tunnel chiffré.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Sauvegarde et reprise d'activité | Benjamin Bruat">
+  <meta property="og:description" content="Garder une copie de ce qui compte et savoir redémarrer vite : réplication de l'ERP, serveur de secours et sauvegardes rapatriées par un tunnel chiffré.">
+  <meta property="og:url" content="https://ben2557.github.io/projet-sauvegarde.html">
+  <meta property="og:image" content="https://ben2557.github.io/assets/images/apercu.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Benjamin Bruat, ingénieur systèmes et réseaux, orienté cyberdéfense">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html">Benjamin BRUAT</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="onglets">Menu</button>
+      <nav class="tabs" id="onglets" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="experiences.html">Expériences</a>
+        <details class="group">
+          <summary>Projets</summary>
+          <div>
+            <a href="projets.html" aria-current="true">Projets professionnels</a>
+            <a href="projets-personnels.html">Projets personnels</a>
+            <a href="documents.html">Documents</a>
+          </div>
+        </details>
+        <a href="competences.html">Compétences</a>
+        <a href="formations.html">Formations</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Changer de thème">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <header class="page-head">
+      <div class="wrap">
+        <p class="back"><a href="projets.html">Projets professionnels</a></p>
+        <h1>Sauvegarde et reprise d'activité</h1>
+        <p>Garder une copie de ce qui compte, et savoir redémarrer vite quand un serveur s'arrête.</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>L'ERP et son serveur de secours</h2>
+        <p class="lead">L'ERP est le logiciel de gestion de l'entreprise. J'en garde une copie sur un second serveur, prête à démarrer. Suivez-la étape par étape.</p>
+        <div class="explore">
+          <div class="explore-map" tabindex="0" role="region" aria-label="Schéma de la réplication, défilable horizontalement">
+            <ol class="stages">
+              <li><a href="#copier">1. Copier</a></li>
+              <li><a href="#suivre">2. Suivre</a></li>
+              <li><a href="#basculer">3. Basculer</a></li>
+              <li><a href="#inverser">4. Inverser</a></li>
+            </ol>
+            <svg class="relais" viewBox="0 0 640 220" aria-hidden="true">
+              <g class="static"><rect x="10" y="10" width="220" height="200" rx="8"/><rect x="410" y="10" width="220" height="200" rx="8"/><text x="120" y="50">Principal</text><text x="520" y="50">Secours</text></g>
+              <g class="w aller"><path d="M246 128H380"/><path class="h" d="M378 114l16 14l-16 14"/></g>
+              <g class="w retour"><path d="M394 128H260"/><path class="h" d="M262 114l-16 14l16 14"/></g>
+              <g class="vm gauche"><rect x="40" y="78" width="160" height="100" rx="6"/><text class="actif" x="120" y="137">ERP</text><text class="copie" x="120" y="137">Copie</text><text class="arret" x="120" y="137">Arrêté</text></g>
+              <g class="vm droite"><rect x="440" y="78" width="160" height="100" rx="6"/><text class="actif" x="520" y="137">ERP</text><text class="copie" x="520" y="137">Copie</text></g>
+              <path class="coupe" d="M306 114l28 28M334 114l-28 28"/>
+            </svg>
+          </div>
+          <div class="explore-info" aria-live="polite">
+            <section id="copier"><h3>1. Copier</h3><p>La machine virtuelle de l'ERP est copiée en entier sur le serveur de secours, une seule fois. Les utilisateurs continuent de travailler.</p></section>
+            <section id="suivre"><h3>2. Suivre</h3><p>Toutes les cinq minutes, seules les modifications sont envoyées. La copie reste éteinte et ne consomme que de l'espace disque.</p></section>
+            <section id="basculer"><h3>3. Basculer</h3><p>L'ERP est arrêté proprement, les dernières modifications sont envoyées, puis la copie démarre sur l'autre serveur. La coupure est courte et se planifie.</p></section>
+            <section id="inverser"><h3>4. Inverser</h3><p>La copie repart dans l'autre sens. Le premier serveur devient à son tour le secours, et l'ERP reste protégé.</p></section>
+          </div>
+        </div>
+        <p class="note">Schéma de principe, sans nom de serveur ni adressage.</p>
+      </div>
+    </section>
+
+    <section class="soft">
+      <div class="wrap section now">
+        <div class="vista-box">
+          <h2>De la sauvegarde à la reprise</h2>
+          <svg class="art vista" viewBox="0 0 300 200" aria-hidden="true"><path class="w" d="M10 178h280"/><rect class="o" x="24" y="58" width="72" height="120" rx="5"/><path class="s" d="M34 70h52v16H34zM34 94h52v16H34zM34 118h52v16H34z"/><path class="w" d="M34 150h52M34 162h30"/><rect class="d" x="204" y="58" width="72" height="120" rx="5"/><path class="s" d="M214 70h52v16h-52zM214 94h52v16h-52zM214 118h52v16h-52z"/><path class="w" d="M214 150h52M214 162h30"/><circle class="o" cx="150" cy="52" r="32"/><path class="w" d="M150 26v6M150 72v6M124 52h6M170 52h6"/><path class="a" d="M150 34v18l12 9M106 126h84M179 115l11 11l-11 11"/></svg>
+        </div>
+        <ul class="rows">
+          <li><svg class="art pic" viewBox="0 0 64 64" aria-hidden="true"><path class="o" d="M8 14v34c0 9 30 9 30 0V14"/><ellipse class="o" cx="23" cy="14" rx="15" ry="6"/><path class="w" d="M8 26c0 8 30 8 30 0M8 37c0 8 30 8 30 0"/><circle class="s" cx="46" cy="43" r="14"/><path class="a" style="stroke:#faedcb" d="M46 35v8l6 4"/></svg><h3>Restaurer ne suffisait pas</h3><p>J'ai testé la restauration d'une sauvegarde sur le serveur de secours. Elle fonctionnait, mais je trouvais le délai de reprise trop long. J'ai donc ajouté cette copie prête à démarrer.</p></li>
+          <li><svg class="art pic" viewBox="0 0 64 64" aria-hidden="true"><circle class="o" cx="32" cy="34" r="22"/><path class="w" d="M26 5h12M32 5v7M32 18v4M32 46v4M16 34h4M44 34h4"/><path class="a" d="M32 34V22M32 34l8 5"/></svg><h3>Pourquoi cinq minutes</h3><p>L'ERP enregistre des données en continu. Des envois plus rapprochés risquaient de surcharger les disques et le réseau. Plus espacés, ils feraient perdre davantage de saisies en cas de panne.</p></li>
+          <li><svg class="art pic" viewBox="0 0 64 64" aria-hidden="true"><rect class="d" x="4" y="16" width="22" height="34" rx="3"/><rect class="s" x="38" y="16" width="22" height="34" rx="3"/><path class="w" d="M9 24h12M9 32h12"/><path class="a" d="M12 8h38M43 2l7 6-7 6"/><path class="a" style="stroke:#faedcb" d="M43 33l5 5 8-10"/></svg><h3>Une bascule réelle</h3><p>Une copie jamais démarrée ne prouve rien. J'ai basculé l'ERP sur le serveur de secours, vérifié qu'il y démarrait, puis inversé la copie.</p></li>
+          <li><svg class="art pic" viewBox="0 0 64 64" aria-hidden="true"><path class="o" d="M13 5h25l13 13v41H13z"/><path class="w" d="M38 5v13h13"/><path class="a" d="M21 28h22M21 38h22M21 48h13"/></svg><h3>Une procédure pour l'équipe</h3><p>J'ai décrit chaque étape, pour qu'un collègue puisse faire la bascule sans moi.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap now">
+        <div class="vista-box">
+          <h2>Rapatrier les sauvegardes du cloud</h2>
+          <p>Nos <a href="projet-hebergement.html">serveurs web</a> sont hébergés à l'extérieur. Leurs sauvegardes, elles, reviennent chez nous.</p>
+          <svg class="art vista" viewBox="0 0 300 200" aria-hidden="true"><path class="o" d="M60 84c-26 0-28-36-2-38 2-26 40-32 50-10 24-8 40 18 26 34 6 8-2 14-10 14z"/><path class="s" d="M66 54h44v9H66zM66 68h44v9H66z"/><path class="w" d="M10 178h280"/><path class="o" d="M186 178v-66l46-30 46 30v66z"/><path class="s" d="M208 124h48v14h-48zM208 144h48v14h-48z"/><path class="d" d="M80 92c0 56 40 70 98 70M108 92c0 30 26 42 70 42"/><path class="a" d="M94 92c0 44 34 56 82 56M166 138l11 10-11 10"/><rect class="s" x="112" y="118" width="26" height="21" rx="3"/><path class="w" d="M118 118v-6a7 7 0 0 1 14 0v6"/></svg>
+        </div>
+        <ul class="rows">
+          <li><svg class="art pic" viewBox="0 0 64 64" aria-hidden="true"><path class="d" d="M4 22h56M4 46h56"/><path class="a" d="M6 34h12M46 34h12M52 28l6 6-6 6"/><rect class="s" x="21" y="28" width="22" height="18" rx="3"/><path class="w" d="M26 28v-6a6 6 0 0 1 12 0v6"/></svg><h3>Un tunnel chiffré</h3><p>J'ai monté une liaison protégée entre le serveur hébergé et notre serveur de sauvegarde. Elle ne transporte que les sauvegardes&nbsp;: le reste du trafic garde son chemin habituel.</p></li>
+          <li><svg class="art pic" viewBox="0 0 64 64" aria-hidden="true"><path class="w" d="M3 32h14M47 32h14"/><rect class="s" x="17" y="22" width="11" height="20" rx="2"/><rect class="o" x="36" y="22" width="11" height="20" rx="2"/><path class="a" d="M20 12c6-6 18-6 24 0M44 12V5M44 12h-7"/></svg><h3>Le redémarrage qui coupait tout</h3><p>Après un redémarrage du serveur de sauvegarde, plus rien ne passait. J'ai remonté le chemin point par point&nbsp;: un réglage réseau s'était désactivé. Une fois rétabli, tout est reparti.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="next" aria-label="Projet suivant">
+      <div class="wrap"><a href="projet-windows-11.html">Projet suivant&nbsp;: passage à Windows 11</a></div>
+    </nav>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Benjamin BRUAT, Besançon</p>
+      <ul>
+        <li><a href="mailto:benjamin.bruat@live.fr">E-mail</a></li>
+        <li><a href="https://www.linkedin.com/in/benjamin-bruat-48789430a" target="_blank" rel="noopener">LinkedIn<span class="sr"> (nouvel onglet)</span></a></li>
+        <li><a href="https://github.com/Ben2557" target="_blank" rel="noopener">GitHub<span class="sr"> (nouvel onglet)</span></a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
