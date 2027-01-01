@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assistance et documentation | Benjamin Bruat</title>
+  <meta name="description" content="Serveur GLPI pour les demandes d'assistance, nouveau serveur d'impression, Wi-Fi réservé aux imprimantes et procédures chez Bonnet.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Assistance et documentation | Benjamin Bruat">
+  <meta property="og:description" content="Serveur GLPI pour les demandes d'assistance, nouveau serveur d'impression, Wi-Fi réservé aux imprimantes et procédures chez Bonnet.">
+  <meta property="og:url" content="https://ben2557.github.io/projet-assistance.html">
+  <meta property="og:image" content="https://ben2557.github.io/assets/images/apercu.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Benjamin Bruat, ingénieur systèmes et réseaux, orienté cyberdéfense">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html">Benjamin BRUAT</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="onglets">Menu</button>
+      <nav class="tabs" id="onglets" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="experiences.html">Expériences</a>
+        <details class="group">
+          <summary>Projets</summary>
+          <div>
+            <a href="projets.html" aria-current="true">Projets professionnels</a>
+            <a href="projets-personnels.html">Projets personnels</a>
+            <a href="documents.html">Documents</a>
+          </div>
+        </details>
+        <a href="competences.html">Compétences</a>
+        <a href="formations.html">Formations</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Changer de thème">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <header class="page-head">
+      <div class="wrap">
+        <p class="back"><a href="projets.html">Projets professionnels</a></p>
+        <h1>Assistance et documentation</h1>
+        <p>Suivre chaque demande, simplifier l'impression et laisser des procédures qu'un collègue peut reprendre.</p>
+        <dl class="facts">
+          <div><dt>Période</dt><dd>Depuis décembre 2024</dd></div>
+          <div><dt>État</dt><dd>En service</dd></div>
+          <div><dt>Résultat</dt><dd>Les demandes passent par un seul outil et chacun peut ajouter son imprimante</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Le parcours d'une demande</h2>
+        <p class="lead">J'ai construit le serveur GLPI qui reçoit les demandes d'assistance. Suivez-en une.</p>
+        <div class="explore">
+          <div class="explore-map" tabindex="0" role="region" aria-label="Parcours d'une demande d'assistance, défilable horizontalement">
+            <ol class="stages">
+              <li><a href="#ecrire">1. Écrire</a></li>
+              <li><a href="#enregistrer">2. Enregistrer</a></li>
+              <li><a href="#traiter">3. Traiter</a></li>
+              <li><a href="#retrouver">4. Retrouver</a></li>
+            </ol>
+            <svg class="suivi" viewBox="0 0 640 280" aria-hidden="true">
+              <g class="w v2"><path class="l" d="M264 60H374"/><path class="h" d="M360 46l16 14l-16 14"/></g>
+              <g class="w v3"><path class="l" d="M510 120V156"/><path class="h" d="M496 144l14 14l14-14"/></g>
+              <g class="w v4"><path class="l" d="M376 220H266"/><path class="h" d="M280 206l-16 14l16 14"/></g>
+              <g class="n n1"><rect x="10" y="10" width="240" height="100" rx="8"/><path d="M30 42h44v34H30zM30 44l22 18l22-18"/><text x="162" y="67">E-mail</text></g>
+              <g class="n n2"><rect x="390" y="10" width="240" height="100" rx="8"/><path d="M410 44h44v9a7 7 0 0 0 0 14v9h-44v-9a7 7 0 0 0 0-14zM426 52v16"/><text x="542" y="67">Ticket</text></g>
+              <g class="n n3"><rect x="390" y="170" width="240" height="100" rx="8"/><path d="M432 198a10 10 0 1 1-0.100 0zM412 244c0-26 40-26 40 0"/><text x="542" y="227">Équipe</text></g>
+              <g class="n n4"><rect x="10" y="170" width="240" height="100" rx="8"/><path d="M34 196h36v48H34zM42 208h20M42 220h20M42 232h12"/><text x="164" y="227">Historique</text></g>
+            </svg>
+          </div>
+          <div class="explore-info" aria-live="polite">
+            <section id="ecrire"><h3>1. Écrire</h3><p>Un simple e-mail à l'adresse du support suffit. L'utilisateur n'a aucun nouvel outil à apprendre.</p></section>
+            <section id="enregistrer"><h3>2. Enregistrer</h3><p>GLPI relève la boîte et crée un ticket. Il reconnaît l'expéditeur grâce à l'annuaire de l'entreprise.</p></section>
+            <section id="traiter"><h3>3. Traiter</h3><p>L'équipe prend la demande en charge. L'utilisateur est prévenu par e-mail de ce qui avance.</p></section>
+            <section id="retrouver"><h3>4. Retrouver</h3><p>La demande et sa réponse restent dans l'historique. Si le même problème revient, on ne repart pas de zéro.</p></section>
+          </div>
+        </div>
+        <p class="note">Schéma de principe.</p>
+      </div>
+    </section>
+
+    <section class="soft">
+      <div class="wrap section now">
+        <div class="vista-box">
+          <h2>Un outil à faire durer</h2>
+          <p>J'avais déjà installé GLPI pendant <a href="projet-don-du-sang.html">un projet de BTS</a>. Chez Bonnet, il faut aussi qu'il tienne au quotidien.</p>
+          <svg class="art vista" viewBox="0 0 300 200" aria-hidden="true"><path class="w" d="M10 178h280"/><rect class="o" x="196" y="40" width="78" height="138" rx="6"/><path class="s" d="M207 54h56v18h-56zM207 80h56v18h-56zM207 106h56v18h-56z"/><path class="w" d="M207 142h56M207 156h34"/><rect class="o" x="24" y="42" width="84" height="56" rx="5"/><path class="w" d="M24 46l42 32 42-32"/><path class="o" d="M24 118h84v14a10 10 0 0 0 0 20v14H24v-14a10 10 0 0 0 0-20z"/><path class="d" d="M50 120v44"/><path class="w" d="M62 136h30M62 150h20"/><path class="a" d="M118 70h62M169 59l11 11-11 11M180 142h-62M129 131l-11 11 11 11"/></svg>
+        </div>
+        <ul class="rows">
+          <li><svg class="art pic" viewBox="0 0 64 64" aria-hidden="true"><rect class="o" x="5" y="9" width="54" height="46" rx="4"/><path class="w" d="M5 20h54"/><rect class="s" x="20" y="34" width="24" height="16" rx="3"/><path class="a" d="M25 34v-4a7 7 0 0 1 14 0v4"/></svg><h3>Privé, mais reconnu</h3><p>Le site n'est ouvert que depuis l'entreprise. Son certificat est pourtant reconnu par les navigateurs et se renouvelle seul.</p></li>
+          <li><svg class="art pic" viewBox="0 0 64 64" aria-hidden="true"><circle class="o" cx="20" cy="20" r="9"/><path class="o" d="M5 52c0-22 30-22 30 0z"/><path class="a" d="M42 26h12a0 0 0 0 1 0 0v20H42M48 40l-6 6 6 6"/></svg><h3>Des comptes à jour sans saisie</h3><p>Les utilisateurs viennent de l'annuaire de l'entreprise, mis à jour automatiquement.</p></li>
+          <li><svg class="art pic" viewBox="0 0 64 64" aria-hidden="true"><path class="o" d="M6 16h52v34H6z"/><path class="w" d="M6 18l26 20 26-20"/><circle class="s" cx="50" cy="46" r="12"/><path class="a" style="stroke:#faedcb" d="M50 39v8M50 52v.1"/></svg><h3>Quand un ticket n'arrive plus</h3><p>Boîte mail qui ne répond plus, certificat ou notifications&nbsp;: chaque panne courante a sa procédure, du symptôme à la réparation.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap now">
+        <div class="vista-box">
+          <h2>Imprimer sans appeler le support</h2>
+          <svg class="art vista" viewBox="0 0 300 200" aria-hidden="true"><path class="w" d="M10 178h280"/><path class="o" d="M176 92V58h74v34"/><rect class="o" x="156" y="92" width="114" height="62" rx="7"/><rect class="s" x="176" y="128" width="74" height="12" rx="3"/><path class="o" d="M182 134h62v36h-62z"/><path class="w" d="M192 146h42M192 157h28"/><circle class="s" cx="254" cy="106" r="4"/><rect class="o" x="26" y="98" width="86" height="56" rx="5"/><path class="w" d="M16 164h106"/><path class="s" d="M36 108h66v36H36z"/><path class="a" style="stroke:#faedcb" d="M58 126l8 8 16-17"/><path class="a" d="M104 66c16-18 40-18 56 0M114 78c10-11 26-11 36 0"/><circle class="s" cx="132" cy="90" r="5"/></svg>
+        </div>
+        <ul class="rows">
+          <li><svg class="art pic" viewBox="0 0 64 64" aria-hidden="true"><path class="o" d="M17 24V8h30v16"/><rect class="o" x="7" y="24" width="50" height="24" rx="4"/><path class="o" d="M17 38h30v18H17z"/><path class="a" d="M32 41v11M26.500 46.500h11"/></svg><h3>Chacun ajoute la sienne</h3><p>J'ai mis en place un nouveau serveur d'impression. Les imprimantes y sont publiées dans l'annuaire, et le pilote s'installe tout seul.</p></li>
+          <li><svg class="art pic" viewBox="0 0 64 64" aria-hidden="true"><path class="w" d="M8 26c14-16 34-16 48 0"/><path class="a" d="M16 35c10-10 22-10 32 0"/><circle class="s" cx="32" cy="46" r="6"/></svg><h3>Un Wi-Fi à part</h3><p>J'ai créé un réseau sans fil réservé aux imprimantes connectées, pour ne pas les mêler aux postes de travail.</p></li>
+          <li><svg class="art pic" viewBox="0 0 64 64" aria-hidden="true"><rect class="s" x="5" y="18" width="22" height="28" rx="3"/><path class="w" d="M10 26h12M10 34h12"/><path class="a" d="M31 32h8M36 27l5 5-5 5"/><rect class="d" x="44" y="6" width="15" height="22" rx="3"/><rect class="d" x="44" y="36" width="15" height="22" rx="3"/></svg><h3>Un modèle pour les suivantes</h3><p>Je règle la première imprimante et j'écris la marche à suivre. Un collègue peut ensuite configurer les autres.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="soft">
+      <div class="wrap section now">
+        <div class="vista-box">
+          <h2>Écrire pour celui qui prendra la suite</h2>
+          <svg class="art vista" viewBox="0 0 300 200" aria-hidden="true"><path class="w" d="M10 178h280"/><path class="d" d="M92 24h128v146H92z" transform="rotate(5 156 97)"/><path class="o" d="M78 22h110l28 28v124H78z"/><path class="w" d="M188 22v28h28"/><path class="w" d="M92 66h40M92 78h32M92 106h40M92 118h28M92 146h40M92 158h34"/><rect class="s" x="146" y="60" width="54" height="26" rx="3"/><rect class="s" x="146" y="100" width="54" height="26" rx="3"/><rect class="s" x="146" y="140" width="54" height="26" rx="3"/><path class="a" d="M92 44h62"/><path class="a" style="stroke:#faedcb" d="M164 73l7 6 12-12M164 113l7 6 12-12"/></svg>
+        </div>
+        <ul class="rows">
+          <li><svg class="art pic" viewBox="0 0 64 64" aria-hidden="true"><rect class="o" x="5" y="10" width="54" height="44" rx="4"/><path class="w" d="M32 10v44M11 22h15M11 31h15M11 40h10"/><rect class="s" x="38" y="18" width="15" height="28" rx="2"/></svg><h3>Une action, une image</h3><p>À gauche, ce qu'il faut faire. À droite, la capture d'écran correspondante. On suit sans deviner.</p></li>
+          <li><svg class="art pic" viewBox="0 0 64 64" aria-hidden="true"><path class="o" d="M13 5h25l13 13v41H13z"/><path class="w" d="M38 5v13h13M21 28h22M21 38h12"/><path class="a" d="M36 42l12 12M48 42L36 54"/></svg><h3>Ce qui a coincé aussi</h3><p>Après une migration ou une bascule, mon compte rendu garde les essais, les blocages et leur solution.</p></li>
+          <li><svg class="art pic" viewBox="0 0 64 64" aria-hidden="true"><path class="o" d="M8 8h28v40H8z"/><path class="w" d="M15 18h14M15 27h14"/><circle class="o" cx="40" cy="38" r="13"/><path class="a" d="M34 38l5 5 8-9M50 48l9 9"/></svg><h3>Relire en essayant</h3><p>Dans l'équipe, nous relisons nos procédures. Si l'un de nous reste bloqué en la suivant, c'est elle qu'il faut corriger.</p></li>
+          <li><svg class="art pic" viewBox="0 0 64 64" aria-hidden="true"><rect class="o" x="5" y="10" width="54" height="36" rx="4"/><path class="w" d="M32 46v8M20 56h24"/><path class="a" d="M26 20v16l14-8z"/></svg><h3>Partager aussi de vive voix</h3><p>Des séances enregistrées, par exemple sur la supervision, évitent qu'une seule personne détienne le savoir.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="next" aria-label="Projet suivant">
+      <div class="wrap"><a href="projet-reseau.html">Projet suivant&nbsp;: réseau cloisonné et surveillé</a></div>
+    </nav>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Benjamin BRUAT, Besançon</p>
+      <ul>
+        <li><a href="mailto:benjamin.bruat@live.fr">E-mail</a></li>
+        <li><a href="https://www.linkedin.com/in/benjamin-bruat-48789430a" target="_blank" rel="noopener">LinkedIn<span class="sr"> (nouvel onglet)</span></a></li>
+        <li><a href="https://github.com/Ben2557" target="_blank" rel="noopener">GitHub<span class="sr"> (nouvel onglet)</span></a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

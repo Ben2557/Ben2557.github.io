@@ -809,3 +809,21 @@ a[target="_blank"]:not([href$=".pdf"], .ways a)::after, .ways a[target="_blank"]
   @keyframes orb { 0%, 100% { transform: none; } 50% { transform: scale(1.14); } }
   @keyframes tune { 0%, 100% { transform: none; } 30% { transform: translate(6px, -8px); } 65% { transform: translate(-2px, -3px); } }
 }
+
+/* Période, état et résultat d'un projet, sous son titre */
+.facts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr); gap: 1rem 2.5rem; max-width: 60rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--field-line); }
+.facts dt { font-size: 0.9375rem; color: var(--field-muted); }
+.facts dd { margin-top: 0.15rem; font: 600 1.125rem/1.35 var(--display); color: var(--title); }
+@media (max-width: 54rem) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .facts div:last-child { grid-column: 1 / -1; } }
+@media (max-width: 23rem) { .facts { grid-template-columns: minmax(0, 1fr); } }
+
+/* Assistance : la demande avance d'une case à l'autre */
+.explore-map svg.suivi { min-width: 0; max-width: 40rem; margin-inline: auto; }
+.explore-map .suivi text { font-size: 21px; }
+.suivi .n path { fill: none; stroke: var(--field-line); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.explore-map .suivi .w path { stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+[data-step="ecrire"] .suivi .n1 rect, [data-step="enregistrer"] .suivi .n2 rect, [data-step="traiter"] .suivi .n3 rect, [data-step="retrouver"] .suivi .n4 rect { fill: #484e5e; stroke: var(--signal); stroke-width: 3; }
+[data-step="ecrire"] .suivi .n1 text, [data-step="enregistrer"] .suivi .n2 text, [data-step="traiter"] .suivi .n3 text, [data-step="retrouver"] .suivi .n4 text { fill: var(--straw); }
+[data-step="ecrire"] .suivi .n1 path, [data-step="enregistrer"] .suivi .n2 path, [data-step="traiter"] .suivi .n3 path, [data-step="retrouver"] .suivi .n4 path { stroke: var(--straw); }
+[data-step="enregistrer"] .explore-map .suivi .v2 path, [data-step="traiter"] .explore-map .suivi .v3 path, [data-step="retrouver"] .explore-map .suivi .v4 path { stroke: var(--signal); stroke-width: 4; }
+@media (max-width: 40rem) { .explore-map .suivi text { font-size: 30px; } }
